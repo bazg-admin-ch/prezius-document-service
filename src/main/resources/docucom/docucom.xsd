@@ -1,0 +1,2256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mit XMLSpy v2021 rel. 3 (x64) (http://www.altova.com) von  (Bundesamt für Informatik und Telekommunikation BIT) bearbeitet -->
+<!-- ####################################################################################-->
+<!-- ##################################  Release Notes  #################################-->
+<!-- ####################################################################################-->
+<!-- Changes V 3.7 -->
+<!-- added new optional topic group /topics/refund/ for Camiuns UKV/Wood -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.8 -->
+<!-- added new optional topic group /topics/goodsDeclaration for DigitalTransportSlip -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.9 -->
+<!-- extended: -->
+<!-- 	group topics/invoice/ extended with optional field numberPlateColor (VIA_WEBSHOP_TICKET) -->
+<!-- 	group products/product/ extended with optional field description (VIA_WEBSHOP_RECEIPT) -->
+<!-- 	group recipient/ extended with optional field phonenumber -->
+<!-- 	group topics/goodsDeclarationType/ with groups exporterType, consignorType, consigneeType, carrierType, representativeType, customsInvoiceRecipientType -->
+<!--	group topics/goodsDeclarationType/ with fields countryOfDestination, goodsDeclarationReference, customsOffice, activatedAt, createdAt, transportMean, previousDocument, invoiceCurrency-->
+<!-- renamed: -->
+<!--	goodsDeclarationEZA >> goodsDeclarationPosition -->
+<!--	declarationEZA >> declaration -->
+<!--	goodsDeclarationEZADetailsType >> goodsDeclarationPositionDetails -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.10 -->
+<!-- extended: -->
+<!-- 	group topics/businesspartnerIds/ extended with optional fields BUP001, ZXG001, ZXG002, ZXG003, ZXG004 -->
+<!-- 	group topics/onboarding/ extended with optional field forAttentionOf -->
+<!-- 	group topics/onboarding/ extended with group branchAddress -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.11 -->
+<!-- moved: -->
+<!-- field invoiceCurrency from group topics/GoodsDeclaration/ to topics/GoodsDeclaration/goodsDeclarations/goodsDeclarationPosition/ DFEA-2332 -->
+<!-- extended: -->
+<!-- 	group topics/GoodsDeclaration/ extended with fields incoterms, numberOfPositions, decreeType, invalidationReasonDescription DFEA-2332 -->
+<!-- 	group topics >> extended with group passarTransitTsad DFEA-2077-->
+<!-- ####################################################################################-->
+<!-- Changes V 3.12 -->
+<!-- renamed: -->
+<!-- 	group topics/refund/refundRequestLSVA/refundDetailsWood/grantedAmountWood >> registredAmount -->
+<!-- 										/refundDetailsUKV/grantedAmountUKV >> registredAmount -->
+<!-- extended: -->
+<!-- 	group topics with new group passarTransitDeclarationSubmitted DFEA-2508-->
+<!-- 	group topics with new group decisionLSVA -->
+<!--	 	group topics with new group certificateInformations DFEA-2598-->
+<!--	 	group topics with new group customsclearance-->
+<!-- 	group topics/passarTransitTsad DFEA-2439-->
+<!-- 	group topics/goodsDeclaration/goodsDeclarations/goodsDeclarationPosition >> extended with compensationType + additionalInformation -->
+<!-- 	group topics/refund/refundRequestLSVA/refundDetailsUKV/previouslyGrantedUKVRefunds (Iteration)  -->
+<!-- 					/refundDetailsWood/previouslyGrantedWoodRefunds (Iteration)  -->
+<!-- removed: -->
+<!-- 	fields quantityReimbursementEligible, tariffReimbursementEligible from topics/refund/.../previouslyGrantedWood  -->
+<!-- edited: -->
+<!-- 	document/docId >> added type definition -->
+<!-- 	document/embededXmlBase64 >> embeddedXmlBase64-->
+<!-- ####################################################################################-->
+<!-- Changes V 3.13 -->
+<!-- renamed: -->
+<!-- passarTransitTsad/packaging/pack4 >> goodsDescription-->
+<!-- extended: -->
+<!-- topic goodsDeclaration with field accessCode -->
+<!-- group topics with new group prezius -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.14 -->
+<!-- extended: -->
+<!-- topic goodsDeclaration with fields totalNumberOfPackages, totalGrossMass, group traderAtDeparture -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.15 -->
+<!-- extended: -->
+<!-- recipient with field salutation -->
+<!-- topic passarTransitTsad with group transportEquipment -->
+<!-- topic passarTransitTsad/tsadPositions/tsadPosition/packaging with pack5, pack6 -->
+<!-- topic TransitDeclarationSubmitted with fields totalNumberOfPackages, totalGrossMass, timeLimitForTransit, consignor, consignee, customsOfficeOfDeparture, customsOfficeOfDestination -->
+<!-- topic goodsDeclaration with new fields borderCrossingDirection, preference, referenceNumberUCR, transportEquipment, seal, transportDocument, supportingDocument, traderAtDepartureReferenceNumber -->
+<!-- topic goodsDeclaration/goodsDeclarationPosition with new fields cUSCode, uNNumber, ownPropulsion, additionalInformation, refund, permitObligation, restriction, additionalInformationRestriction, permitOwner, repair, refinementType, refinementSupervisionCustomsOffice, refinementAccountingType, refinementProcessType, refinementReason -->
+<!-- new topic vspRefundCase -->
+<!-- removed: -->
+<!-- group order/document/esrs -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.16 -->
+<!-- extended: -->
+<!-- topic vspRefundCase with fields inadmissibilityReason, refundTypeName -->
+<!-- topic passarTransitTsad with new fields -->
+<!-- topic passarTransitDeclarationSubmitted with field containerIdentificationNumber-->
+<!-- topics with new topic sapInvoice -->
+<!-- topic goodsDeclaration with new fields for Veranlagungsverfügung Einfuhr -->
+<!-- topic decisionLSVA with new group objectionDecision -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.17 -->
+<!-- extended: -->
+<!-- topics with new topic vspTaxDeclaration -->
+<!-- topics with new topic remunerationDecisionLSVA -->
+<!-- topic decisionLSVA with group nmtsDecisionInformation, field assessmentNoticeDate, group vehicleInformationLSVA with field lpnCountry   -->
+<!-- topic qrInvoice with fields qrIbanFormatted, qrBetragFormatted-->
+<!-- ####################################################################################-->
+<!-- Changes V 3.17 -->
+<!-- extended: -->
+<!-- topic prezius -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.18 -->
+<!-- extended: -->
+<!-- topic goodsDeclaration with group additionalSupplyChainActors -->
+<!-- topic passarBillingSummary  -->
+<!-- topic invoice, field taxFreeAllowance  -->
+<!-- topic sapInvoice, field roundingDifference  -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.19 -->
+<!-- extended: -->
+<!-- topic goodsDeclaration/goodsDeclarationPosition new Fields group goodsDeclarationPositionRestrictions with fields accountingType, processType, reason, supervisionCustomsOffice, type, repair  -->
+<!-- docucom/order/document/references/assessmentReferenceNumber -->
+<!-- topics with new topic registrationInformationLSVA/nmtsRegistrationLSVA with fields receiptId, dateOfIssue, declaredVehicleInformationLSVA, decisionDetails, expectedEntryDate, expectedExitDate, qrCode -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.20 -->
+<!-- extended: -->
+<!-- topic goodsDeclaration new element countryOfEnrollment2 -->
+<!-- topic goodsDeclarationPosition - totalAmount new maxOccurs="unbounded" -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.21 -->
+<!-- edited: -->
+<!-- Changed the data type of the nmtsRegistrationLSVA/qrCode-element (old: qrCodeType, new: xs:string) -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.22 -->
+<!-- edited: -->
+<!-- Changed summaryTyp, assessmentsType and assessmentType -->
+<!-- Topic goodsDeclaration new group freightCosts for Passar -->
+<!-- Topic analysisPosition new elements analysisType, preciousMetals, analysisOptions, clientReference, analysisBililngPos fro Prezius -->
+<!-- Topic costsSummary new elements analysisTotal and authorisedMandator for Prezius -->
+<!-- Topic representativeType element representativeReferenceNumber deleted -->
+<!-- Topic remove freightCostsUntilBorderType and freightCostsToDestinationType -->
+<!-- topic goodsDeclaration new Fields assessedAt  -->
+<!--extended <xs:complexType name="importerType"-->
+<!--extended <xs:complexType name="vatInvoiceRecipientType"-->
+<!-- topic goodsDeclaration/vatInvoiceRecipient new Fields referenceNumber  -->
+<!-- topic goodsDeclaration/ goodsDeclarationTaxType two new Fields amountOld and amountNew  -->
+<!-- Topic goodsDeclarationTaxType new group amountTotal; customsTotal and totalVAT for Passar -->
+<!-- Topic goodsDeclarationTaxType group amountTotal; customsTotal and totalVAT for Passar change to minOccurs="0" -->
+<!-- topic goodsDeclaration/ goodsDeclarationTaxType two Fields amountOld and amountNew change to minOccurs="0" -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.23 -->
+<!-- edited: -->
+<!-- topic prezius new element registration -->
+<!-- topic goodsDeclaration new element countryOfEnrollment3 -->
+<!-- topic goodsDeclaration new element invoiceValueTotal -->
+<!-- topic goodsDeclaration new group partialShipment wiht 2 Elements "first" and "firstReferenceNumber" -->
+<!-- topic goodsDeclaration new group importer wiht 1 Elements "referenceNumber" -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.24 -->
+<!-- edited: -->
+<!-- topic new element "certificate" -->
+<!-- added new optional topic "sapDocument" -->
+<!-- certificateType and positionType new optional " -->
+<!-- topics/goodsDeclarationType/ new fields "inWarehouse" -->
+<!-- topic goodsDeclaration/goodsDeclarationPosition with new fields "referenceNumber" -->
+<!-- topic additionalSupplyChainTypen with new fields "name, referenceNumber, careOf" -->
+<!-- topic decisionLSVAType with new fields "totalDistanceDeclared, totalDistanceAssessed," -->
+<!-- topic new element "letterGuarnatorOpenTransit" with Fields "responsibleOffice, guarantorAddress, guaranteeReferenceNumber, city, currentDate, holderOfTheTransitProcedure, guaranteeType, textBlock, responsibleOfficeAddress " -->
+<!-- new element goodsDeclaration obligations with  new fields "postions title and informaton" -->
+<!-- ####################################################################################-->
+<!-- Changes V 3.25 -->
+<!-- edited: -->
+<!-- new topic tariffa -->
+<!-- topic refinementType,with new fields "reimportationDeadline" -->
+<!-- topic goodsDeclarationPosition/ positionType two new Fields originCriterion and harmonisedSystemSubHeadingCode  -->
+<!-- topic vspTaxDeclaration,with new fields "assessmentReferenceNumber" -->
+<!-- topic prezius,with new fields "additionalinfo, approval, certification, expiryOn, solutionOn, changeOn, renewalOn " -->
+<!-- topic invoice/,with new fields "paidAt, validFromString, validToString and paidAtString" -->
+<!-- topic invoice/declarations, with new element highTax and lowTax with fields "total,largeAmoutValue,largeAmoutPrice, amoutValue, remainingDutyFree, amoutValueAfterDutyFree, amoutPrice, largeAmount, and currency  " -->
+<!-- topic currencyType,with two new fields "priceInOriginalCurrency and description " -->
+<!-- topic declarationsType,with new fields "totalPrice " -->
+<!-- topic invoice/,with new fields "vatLowRate and vatNormalRate" -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    <xs:element name="docucom" type="docucomType"/>
+    <xs:complexType name="docucomType">
+        <xs:all>
+            <xs:element name="metadata" type="metadataType"/>
+            <xs:element name="order" type="orderType"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="metadataType">
+        <xs:all>
+            <xs:element name="messageId" type="xs:string"/>
+            <xs:element name="sourceId" type="xs:string"/>
+            <xs:element name="sourceName" type="xs:string"/>
+            <xs:element name="serviceVersion" type="xs:string" minOccurs="0"/>
+            <xs:element name="serviceId" type="xs:string" minOccurs="0"/>
+            <xs:element name="serviceName" type="xs:string" minOccurs="0"/>
+            <!-- fixed list of available environments -->
+            <xs:element name="sourceEnvironment">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="LOCAL"/>
+                        <xs:enumeration value="DEVELOPMENT"/>
+                        <xs:enumeration value="TEST"/>
+                        <xs:enumeration value="INTEGRATION"/>
+                        <xs:enumeration value="REFERENCE"/>
+                        <xs:enumeration value="ACCEPTANCE"/>
+                        <xs:enumeration value="PRODUCTION"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <!-- date format: 2016-01-26T09:30:30 -->
+            <xs:element name="creationDate" type="xs:dateTime"/>
+            <xs:element name="creator" type="xs:string" minOccurs="0"/>
+            <xs:element name="client" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="orderType">
+        <xs:all>
+            <!-- fixed list of available processing workflows -->
+            <xs:element name="processing" minOccurs="0">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="interactive"/>
+                        <xs:enumeration value="batch"/>
+                        <xs:enumeration value="ondemand"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="bundling" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="iks" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="issueDate" type="xs:dateTime" minOccurs="0"/>
+            <!-- fixed list of available output channels -->
+            <xs:element name="outputChannel">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="central"/>
+                        <xs:enumeration value="email"/>
+                        <xs:enumeration value="local"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <!-- dispatch type is mandatory if outputchannel == 'central', otherwise set to 'NONE'  -->
+            <xs:element name="dispatchType" default="NONE">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="A"/>
+                        <xs:enumeration value="A+"/>
+                        <xs:enumeration value="B"/>
+                        <xs:enumeration value="R"/>
+                        <xs:enumeration value="NONE"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="dispatchDate" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="archiving" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="currencyCode" type="currencyList" minOccurs="0"/>
+            <xs:element name="document" type="documentType"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="documentType">
+        <xs:all>
+            <xs:element name="docType" type="xs:string"/>
+            <xs:element name="docId" type="xs:string" minOccurs="0"/>
+            <!-- see languageList element definition for available languages -->
+            <xs:element name="language" type="languageList"/>
+            <xs:element name="variant" type="xs:string" minOccurs="0"/>
+            <xs:element name="references" type="referencesType" minOccurs="0"/>
+            <xs:element name="date" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="location" type="xs:string" minOccurs="0"/>
+            <xs:element name="cicd" type="cicdType"/>
+            <xs:element name="sender" type="senderType" minOccurs="0"/>
+            <xs:element name="recipient" type="recipientType" minOccurs="0"/>
+            <xs:element name="payoutInfo" type="payoutInfoType" minOccurs="0"/>
+            <xs:element name="topics" type="topicsType"/>
+            <xs:element name="supplements" type="supplementsType" minOccurs="0"/>
+            <xs:element name="qrInvoices" type="qrInvoicesType" minOccurs="0"/>
+            <!-- PDF as base64 encoded content -->
+            <xs:element name="docBase64" type="xs:base64Binary" minOccurs="0"/>
+            <!-- embedded xml for PDF-A3 -->
+            <xs:element name="embeddedXmlBase64" type="xs:base64Binary" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="referencesType">
+        <xs:all>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="assessmentReferenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="clerk" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="cicdType">
+        <xs:all>
+            <xs:element name="departement" type="xs:string"/>
+            <xs:element name="office" type="xs:string"/>
+            <xs:element name="section" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="senderType">
+        <xs:all>
+            <xs:element name="mainDepartement" type="xs:string"/>
+            <xs:element name="departement" type="xs:string"/>
+            <xs:element name="team" type="xs:string" minOccurs="0"/>
+            <xs:element name="gender" minOccurs="0">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="M"/>
+                        <xs:enumeration value="F"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="symbol" type="xs:string" minOccurs="0"/>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <!-- mandatory if addressline 1-n is not set -->
+            <xs:element name="firstname" type="xs:string"/>
+            <!-- mandatory if addressline 1-n is not set -->
+            <xs:element name="lastname" type="xs:string"/>
+            <xs:element name="tel" type="xs:string" minOccurs="0"/>
+            <xs:element name="fax" type="xs:string" minOccurs="0"/>
+            <!-- mandatory if addressline 1-n is not set -->
+            <xs:element name="street" type="xs:string" minOccurs="0"/>
+            <!-- mandatory if addressline 1-n is not set -->
+            <xs:element name="streetNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline1" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline2" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline3" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline4" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline5" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline6" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline7" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline8" type="xs:string" minOccurs="0"/>
+            <xs:element name="postalcode" type="xs:string"/>
+            <xs:element name="city" type="xs:string"/>
+            <!-- mandatory if outputchannel = email -->
+            <xs:element name="email" type="emailPattern" minOccurs="0"/>
+            <xs:element name="internet" type="xs:anyURI" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="recipientType">
+        <xs:all>
+            <xs:element name="gender" minOccurs="0">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="M"/>
+                        <xs:enumeration value="F"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="symbol" type="xs:string" minOccurs="0"/>
+            <xs:element name="dateOfMessage" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="organisation" type="xs:string" minOccurs="0"/>
+            <xs:element name="organisationLine1" type="xs:string" minOccurs="0"/>
+            <xs:element name="organisationLine2" type="xs:string" minOccurs="0"/>
+            <xs:element name="organisationLine3" type="xs:string" minOccurs="0"/>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <!-- mandatory if addressline 1-n is not set -->
+            <xs:element name="firstname" type="xs:string"/>
+            <!-- mandatory if addressline 1-n is not set -->
+            <xs:element name="lastname" type="xs:string"/>
+            <xs:element name="coName" type="xs:string" minOccurs="0"/>
+            <!-- mandatory if addressline 1-n is not set -->
+            <xs:element name="street" type="xs:string" minOccurs="0"/>
+            <!-- mandatory if addressline 1-n is not set -->
+            <xs:element name="streetNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="streetSuffix" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline1" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline2" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline3" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline4" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline5" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline6" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline7" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline8" type="xs:string" minOccurs="0"/>
+            <!-- mandatory if addressline 1-n is not set -->
+            <xs:element name="postalcode" type="xs:string" minOccurs="0"/>
+            <xs:element name="postboxNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="postboxCity" type="xs:string" minOccurs="0"/>
+            <xs:element name="postboxPostalcode" type="xs:string" minOccurs="0"/>
+            <!-- mandatory if addressline 1-n is not set -->
+            <xs:element name="city" type="xs:string" minOccurs="0"/>
+            <xs:element name="region" type="xs:string" minOccurs="0"/>
+            <!-- mandatory if not domestic (CH, LI) -->
+            <xs:element name="country" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryCode" type="xs:string"/>
+            <!-- mandatory if outputchannel = email -->
+            <xs:element name="email" type="emailPattern" minOccurs="0"/>
+            <xs:element name="addressId" type="xs:string"/>
+            <!-- optionally -->
+            <xs:element name="phoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="salutation" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="payoutInfoType">
+        <xs:all>
+            <xs:element name="iban" type="ibanPattern" minOccurs="0"/>
+            <xs:element name="bankName" type="xs:string" minOccurs="0"/>
+            <xs:element name="bankNr" type="xs:int" minOccurs="0"/>
+            <xs:element name="bankSWIFT" type="xs:string" minOccurs="0"/>
+            <xs:element name="bankPostalcode" type="xs:string" minOccurs="0"/>
+            <xs:element name="bankCity" type="xs:string" minOccurs="0"/>
+            <xs:element name="accountNr" type="xs:long" minOccurs="0"/>
+            <xs:element name="referenceNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="debtorName" type="xs:string" minOccurs="0"/>
+            <xs:element name="debtorFirstname" type="xs:string" minOccurs="0"/>
+            <xs:element name="debtorLastname" type="xs:string" minOccurs="0"/>
+            <xs:element name="debtorStreet" type="xs:string" minOccurs="0"/>
+            <xs:element name="debtorStreetNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="debtorPostalcode" type="xs:string" minOccurs="0"/>
+            <xs:element name="debtorCity" type="xs:string" minOccurs="0"/>
+            <xs:element name="debtorCountry" type="xs:string" minOccurs="0"/>
+            <xs:element name="currency" type="currencyList" minOccurs="0"/>
+            <xs:element name="amount" type="xs:float" minOccurs="0"/>
+            <xs:element name="additionalInfo" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="topicsType">
+        <xs:sequence>
+            <xs:element name="recoveryLink" type="xs:anyURI" minOccurs="0"/>
+            <xs:element name="coverpage" type="xs:string" minOccurs="0"/>
+            <!-- choose at least one element of following topic types -->
+            <!--xs:choice minOccurs="1" maxOccurs="unbounded"-->
+            <xs:element name="reminder" type="reminderType" minOccurs="0"/>
+            <xs:element name="debtCollection" type="debtCollectionType" minOccurs="0"/>
+            <xs:element name="credit" type="creditType" minOccurs="0"/>
+            <xs:element name="additionalDemand" type="additionalDemandType" minOccurs="0"/>
+            <xs:element name="invoice" type="invoiceType" minOccurs="0"/>
+            <xs:element name="order" type="topicOrderType" minOccurs="0"/>
+            <xs:element name="refund" type="refundType" minOccurs="0"/>
+            <xs:element name="decision" type="decisionType" minOccurs="0"/>
+            <xs:element name="information" type="informationType" minOccurs="0"/>
+            <xs:element name="questionnaire" type="questionnaireType" minOccurs="0"/>
+            <xs:element name="request" type="requestType" minOccurs="0"/>
+            <xs:element name="confirmation" type="confirmationType" minOccurs="0"/>
+            <xs:element name="notification" type="notificationType" minOccurs="0"/>
+            <xs:element name="businesspartnerIds" type="businesspartnerIdsType" minOccurs="0"/>
+            <xs:element name="onboarding" type="onboardingType" minOccurs="0"/>
+            <xs:element name="goodsDeclaration" type="goodsDeclarationType" minOccurs="0"/>
+            <xs:element name="passarTransitTsad" type="passarTransitTsadType" minOccurs="0"/>
+            <xs:element name="decisionLSVA" type="decisionLSVAType" minOccurs="0"/>
+            <xs:element name="registrationInformationLSVA" type="registrationInformationLSVAType" minOccurs="0"/>
+            <xs:element name="passarTransitDeclarationSubmitted" type="passarTransitDeclarationSubmittedType" minOccurs="0"/>
+            <xs:element name="certificateInformations" type="certificateInformationsType" minOccurs="0"/>
+            <xs:element name="customsclearance" type="customsclearanceType" minOccurs="0"/>
+            <xs:element name="prezius" type="preziusType" minOccurs="0"/>
+            <xs:element name="vspRefundCase" type="vspRefundDecisionType" minOccurs="0"/>
+            <xs:element name="vspTaxDeclaration" type="vspTaxDeclarationType" minOccurs="0"/>
+            <xs:element name="sapInvoice" type="sapInvoiceType" minOccurs="0"/>
+            <xs:element name="sapDocument" type="sapDocumentType" minOccurs="0"/>
+            <xs:element name="remunerationDecisionLSVA" type="remunerationDecisionLSVAType" minOccurs="0"/>
+            <xs:element name="passarBillingSummary" type="passarBillingSummaryType" minOccurs="0"/>
+            <xs:element name="certificate" type="certificateType" minOccurs="0"/>
+            <xs:element name="letterGuarnatorOpenTransit" type="letterGuarnatorOpenTransitType" minOccurs="0"/>
+            <xs:element name="tariffa" type="tariffaType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="certificateInformationsType">
+        <xs:all>
+            <xs:element name="expirationDate" type="xs:date"/>
+            <xs:element name="issuanceDate" type="xs:date"/>
+            <xs:element name="guaranteeReferenceNumber" type="xs:string"/>
+            <xs:element name="serialNumber" type="xs:string"/>
+            <xs:element name="principalOwnerName" type="xs:string"/>
+            <xs:element name="principalOwnerStreet" type="xs:string"/>
+            <xs:element name="principalOwnerHouseNumber" type="xs:string"/>
+            <xs:element name="principalOwnerZip" type="xs:string"/>
+            <xs:element name="principalOwnerCity" type="xs:string"/>
+            <xs:element name="guarantorName" type="xs:string"/>
+            <xs:element name="guarantorStreet" type="xs:string"/>
+            <xs:element name="guarantorHouseNumber" type="xs:string"/>
+            <xs:element name="guarantorZip" type="xs:string"/>
+            <xs:element name="guarantorCity" type="xs:string"/>
+            <xs:element name="referenceAmount" type="xs:string"/>
+            <xs:element name="referenceAmountInWords" type="xs:string"/>
+            <xs:element name="includedCountries" type="xs:string"/>
+            <xs:element name="excludedCountries" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="customsclearanceType">
+        <xs:all>
+            <xs:element name="brand" type="xs:string"/>
+            <xs:element name="vehicleIdentificationNumber" type="xs:string"/>
+            <xs:element name="masterNumber" type="xs:string"/>
+            <xs:element name="additionalinformation" type="xs:string"/>
+            <xs:element name="customsOffice" type="xs:string"/>
+            <xs:element name="acceptanceDate" type="xs:string"/>
+            <xs:element name="verificationUrl" type="xs:anyURI"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="reminderType">
+        <xs:all>
+            <xs:element name="totalAmount" type="xs:float"/>
+            <xs:element name="dueDate" type="xs:date"/>
+            <xs:element name="newDueDate" type="xs:date"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="debtCollectionType">
+        <xs:sequence>
+            <xs:any minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="creditType">
+        <xs:sequence>
+            <xs:any minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="additionalDemandType">
+        <xs:sequence>
+            <xs:any minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="invoiceType">
+        <xs:all>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="vehicleCategory" type="xs:string" minOccurs="0"/>
+            <xs:element name="vehicleWeigh" type="xs:string" minOccurs="0"/>
+            <xs:element name="numberPlate" type="xs:string" minOccurs="0"/>
+            <xs:element name="numberPlateColor" type="xs:string" minOccurs="0"/>
+            <xs:element name="country" type="xs:string" minOccurs="0"/>
+            <xs:element name="price" type="xs:string" minOccurs="0"/>
+            <xs:element name="customsPrice" type="xs:string" minOccurs="0"/>
+            <xs:element name="vat" type="xs:string" minOccurs="0"/>
+            <xs:element name="validFrom" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="validFromString" type="xs:string" minOccurs="0"/>
+            <xs:element name="validTo" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="validToString" type="xs:string" minOccurs="0"/>
+            <xs:element name="validityPeriod" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="taxFreeAllowance" type="xs:string" minOccurs="0"/>
+            <xs:element name="purchaseDate" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="paidAt" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="paidAtString" type="xs:string" minOccurs="0"/>
+            <xs:element name="validUntil" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="qrCode" type="qrCodeType" minOccurs="0"/>
+            <xs:element name="travellers" type="travellersType" minOccurs="0"/>
+            <xs:element name="declarations" type="declarationsType" minOccurs="0"/>
+            <xs:element name="vatLowRate" type="xs:string" minOccurs="0"/>
+            <xs:element name="vatNormalRate" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="declarationsType">
+        <xs:all>
+            <xs:element name="totalPrice" type="xs:string" minOccurs="0"/>
+            <xs:element name="products" type="productsType" minOccurs="0"/>
+            <xs:element name="vat" type="vatType" minOccurs="0"/>
+            <xs:element name="highTax" type="highTaxType" minOccurs="0"/>
+            <xs:element name="lowTax" type="lowTaxType" minOccurs="0"/>
+            <xs:element name="totalValue" type="totalValueType" minOccurs="0"/>
+            <xs:element name="individualValue" type="individualValueType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="productsType">
+        <xs:sequence minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="product" type="productType" minOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="productType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="roundedAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="dutyFreeAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="amount" type="xs:string" minOccurs="0"/>
+            <xs:element name="price" type="xs:string" minOccurs="0"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="vatType">
+        <xs:all>
+            <xs:element name="totalGoodsValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="individualGoodsValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="individualGoodsPrice" type="xs:string" minOccurs="0"/>
+            <xs:element name="otherValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="otherTotalValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="otherFreeValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="otherPrice" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="highTaxType">
+        <xs:sequence>
+            <xs:element name="total" type="xs:string" minOccurs="0"/>
+            <xs:element name="largeAmoutValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="largeAmoutPrice" type="xs:string" minOccurs="0"/>
+            <xs:element name="amoutValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="remainingDutyFree" type="xs:string" minOccurs="0"/>
+            <xs:element name="amoutValueAfterDutyFree" type="xs:string" minOccurs="0"/>
+            <xs:element name="amoutPrice" type="xs:string" minOccurs="0"/>
+            <xs:element name="currency" type="currencyType" maxOccurs="unbounded"/>
+            <xs:element name="largeAmount" type="largeAmountType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="lowTaxType">
+        <xs:sequence>
+            <xs:element name="total" type="xs:string" minOccurs="0"/>
+            <xs:element name="largeAmoutValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="largeAmoutPrice" type="xs:string" minOccurs="0"/>
+            <xs:element name="amoutValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="remainingDutyFree" type="xs:string" minOccurs="0"/>
+            <xs:element name="amoutValueAfterDutyFree" type="xs:string" minOccurs="0"/>
+            <xs:element name="amoutPrice" type="xs:string" minOccurs="0"/>
+            <xs:element name="currency" type="currencyType" maxOccurs="unbounded"/>
+            <xs:element name="largeAmount" type="largeAmountType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="largeAmountType">
+        <xs:all>
+            <xs:element name="price" type="xs:string" minOccurs="0"/>
+            <xs:element name="priceInOriginalCurrency" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="qrCodeType">
+        <xs:all>
+            <xs:element name="app" type="xs:string" minOccurs="0"/>
+            <xs:element name="declarationId" type="xs:string" minOccurs="0"/>
+            <xs:element name="userId" type="xs:int" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="travellersType">
+        <xs:all>
+            <xs:element name="adult" type="xs:int" minOccurs="0"/>
+            <xs:element name="child" type="xs:int" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="totalValueType">
+        <xs:all>
+            <xs:element name="currency" type="currencyType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="individualValueType">
+        <xs:all>
+            <xs:element name="currency" type="currencyType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="currencyType">
+        <xs:all>
+            <xs:element name="price" type="xs:string" minOccurs="0"/>
+            <xs:element name="receipt" type="xs:string" minOccurs="0"/>
+            <xs:element name="priceInOriginalCurrency" type="xs:string" minOccurs="0"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="topicOrderType">
+        <xs:sequence>
+            <xs:any minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="refundType">
+        <xs:all>
+            <xs:element name="refundRequestLSVA" type="refundRequestLSVAType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="refundRequestLSVAType">
+        <xs:all>
+            <xs:element name="assessmentNoticeHr" type="xs:string" minOccurs="0"/>
+            <xs:element name="period" type="xs:string" minOccurs="0"/>
+            <xs:element name="requestIdHr" type="xs:string" minOccurs="0"/>
+            <xs:element name="activationDate" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="refundedAmount" type="xs:float" minOccurs="0"/>
+            <xs:element name="vehicleInformation" type="vehicleInformationType" minOccurs="0"/>
+            <xs:element name="refundDetailsUKV" type="refundDetailsUKVType" minOccurs="0"/>
+            <xs:element name="refundDetailsWood" type="refundDetailsWoodType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="vehicleInformationType">
+        <xs:all>
+            <xs:element name="vin" type="xs:string" minOccurs="0"/>
+            <xs:element name="lpn" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="refundDetailsUKVType">
+        <xs:all>
+            <xs:element name="requestQuantityReimbursementEligible" type="requestQuantityReimbursementEligibleType" minOccurs="0"/>
+            <xs:element name="quantityReimbursementEligible" type="quantityReimbursementEligibleType" minOccurs="0"/>
+            <xs:element name="tariffReimbursementEligible" type="tariffReimbursementEligibleType" minOccurs="0"/>
+            <xs:element name="registredAmountUKV" type="registredAmountUKVType" minOccurs="0"/>
+            <xs:element name="previouslyGrantedRefundsUKV" type="previouslyGrantedUKVRefundsType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="requestQuantityReimbursementEligibleType">
+        <xs:all>
+            <xs:element name="containerSize4_8_5_5" type="xs:int" minOccurs="0"/>
+            <xs:element name="containerSize5_5_6_1" type="xs:int" minOccurs="0"/>
+            <xs:element name="containerSize6_1" type="xs:int" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="quantityReimbursementEligibleType">
+        <xs:all>
+            <xs:element name="containerSize4_8_5_5" type="xs:int" minOccurs="0"/>
+            <xs:element name="containerSize5_5_6_1" type="xs:int" minOccurs="0"/>
+            <xs:element name="containerSize6_1" type="xs:int" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="tariffReimbursementEligibleType">
+        <xs:all>
+            <xs:element name="containerSize4_8_5_5" type="xs:float" minOccurs="0"/>
+            <xs:element name="containerSize5_5_6_1" type="xs:float" minOccurs="0"/>
+            <xs:element name="containerSize6_1" type="xs:float" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="registredAmountUKVType">
+        <xs:all>
+            <xs:element name="containerSize4_8_5_5" type="xs:float" minOccurs="0"/>
+            <xs:element name="containerSize5_5_6_1" type="xs:float" minOccurs="0"/>
+            <xs:element name="containerSize6_1" type="xs:float" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="previouslyGrantedUKVRefundsType">
+        <xs:sequence>
+            <xs:element name="previouslyGrantedUKV" type="previouslyGrantedUKVType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="previouslyGrantedUKVType">
+        <xs:all>
+            <xs:element name="assessmentNoticeHr" type="xs:string" minOccurs="0"/>
+            <xs:element name="refundedAmount" type="xs:float" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="refundDetailsWoodType">
+        <xs:all>
+            <xs:element name="requestQuantityReimbursementEligible" type="xs:float" minOccurs="0"/>
+            <xs:element name="quantityReimbursementEligible" type="xs:float" minOccurs="0"/>
+            <xs:element name="tariffReimbursementEligible" type="xs:float" minOccurs="0"/>
+            <xs:element name="registredAmount" type="xs:float" minOccurs="0"/>
+            <xs:element name="maxAuthorizedAmount" type="xs:float" minOccurs="0"/>
+            <xs:element name="previouslyGrantedWoodRefunds" type="previouslyGrantedWoodRefundsType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="previouslyGrantedWoodRefundsType">
+        <xs:sequence>
+            <xs:element name="previouslyGrantedWood" type="previouslyGrantedWoodType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="previouslyGrantedWoodType">
+        <xs:all>
+            <xs:element name="assessmentNoticeHr" type="xs:string" minOccurs="0"/>
+            <xs:element name="refundedAmount" type="xs:float" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="decisionType">
+        <xs:all>
+            <xs:element name="title" type="xs:string" minOccurs="0"/>
+            <xs:element name="salutation" type="xs:string" minOccurs="0"/>
+            <xs:element name="situation" type="xs:string" minOccurs="0"/>
+            <xs:element name="justification" type="xs:string" minOccurs="0"/>
+            <xs:element name="decision" type="xs:string" minOccurs="0"/>
+            <xs:element name="legal" type="xs:string" minOccurs="0"/>
+            <xs:element name="signee" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="remunerationDecisionLSVAType">
+        <xs:sequence>
+            <xs:element name="noticeIdHr" type="xs:string"/>
+            <xs:element name="noticeDate" type="xs:date"/>
+            <xs:element name="quantity" type="xs:string"/>
+            <xs:element name="keyDate" type="xs:date"/>
+            <xs:element name="tariff" type="xs:string"/>
+            <xs:element name="amount" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="passarBillingSummaryType">
+        <xs:sequence>
+            <xs:element name="dateTime" type="xs:string"/>
+            <xs:element name="address" type="xs:string"/>
+            <xs:element name="referenceNumber" type="xs:string"/>
+            <xs:element name="gpId" type="xs:string"/>
+            <xs:element name="summary" type="summaryType" minOccurs="0"/>
+            <xs:element name="assessments" type="assessmentsType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="summaryType">
+        <xs:sequence>
+            <xs:element name="totalCreditItems" type="xs:string"/>
+            <xs:element name="totalDebitItems" type="xs:string"/>
+            <xs:element name="totalItems" type="xs:string"/>
+            <xs:element name="totalCreditAmount" type="xs:string"/>
+            <xs:element name="totalDebitAmount" type="xs:string"/>
+            <xs:element name="totalAmount" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="assessmentsType">
+        <xs:sequence>
+            <xs:element name="assessment" type="assessmentType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="assessmentType">
+        <xs:sequence>
+            <xs:element name="gdrn" type="xs:string"/>
+            <xs:element name="amount" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tariffaType">
+        <xs:sequence>
+            <xs:element name="submittedAt" type="xs:string"/>
+            <xs:element name="textBeforeGoodsSummary" type="xs:string"/>
+            <xs:element name="textAfterGoodsSummary" type="xs:string"/>
+            <xs:element name="tariffInformations" type="tariffInformationsType" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="jobTitle" type="xs:string"/>
+            <xs:element name="linkDirectories" type="linkDirectoriesType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tariffInformationsType">
+        <xs:sequence>
+            <xs:element name="brandName" type="xs:string"/>
+            <xs:element name="additionalName" type="xs:string"/>
+            <xs:element name="articleNumber" type="xs:string"/>
+            <xs:element name="factualName" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="tariffNumbers" type="tariffNumbersType" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="controlElement" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tariffNumbersType">
+        <xs:sequence>
+            <xs:element name="tariffNumber" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="linkDirectoriesType">
+        <xs:sequence>
+            <xs:element name="linkText" type="xs:string"/>
+            <xs:element name="linkURL" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="certificateType">
+        <xs:sequence>
+            <xs:element name="exporter" type="xs:string" minOccurs="0"/>
+            <xs:element name="eur1ReferenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfDestinationDisplayName" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfDestination" type="xs:string" minOccurs="0"/>
+            <xs:element name="consignee" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfCertificateIssuerDisplayName" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfOrigin" type="xs:string" minOccurs="0"/>
+            <xs:element name="transport" type="xs:string" minOccurs="0"/>
+            <xs:element name="remarks" type="xs:string" minOccurs="0"/>
+            <xs:element name="positions" type="positionsType" minOccurs="0"/>
+            <xs:element name="gdrn" type="xs:string" minOccurs="0"/>
+            <xs:element name="activationDate" type="xs:string" minOccurs="0"/>
+            <xs:element name="statusPageUrl" type="xs:string" minOccurs="0"/>
+            <xs:element name="city" type="xs:string" minOccurs="0"/>
+            <xs:element name="creationDate" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="letterGuarnatorOpenTransitType">
+        <xs:sequence>
+            <xs:element name="responsibleOffice" type="xs:string" minOccurs="0"/>
+            <xs:element name="guarantorAddress" type="xs:string" minOccurs="0"/>
+            <xs:element name="guaranteeReferenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="city" type="xs:string" minOccurs="0"/>
+            <xs:element name="currentDate" type="xs:string" minOccurs="0"/>
+            <xs:element name="holderOfTheTransitProcedure" type="xs:string" minOccurs="0"/>
+            <xs:element name="guaranteeType" type="xs:string" minOccurs="0"/>
+            <xs:element name="textBlock" type="xs:string" minOccurs="0"/>
+            <xs:element name="terminationDate" type="xs:string" minOccurs="0"/>
+            <xs:element name="responsibleOfficeAddress" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="positionsType">
+        <xs:sequence>
+            <xs:element name="position" type="positionType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="positionType">
+        <xs:sequence>
+            <xs:element name="itemNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfOrigin" type="xs:string" minOccurs="0"/>
+            <xs:element name="grossMass" type="xs:string" minOccurs="0"/>
+            <xs:element name="invoices" type="xs:string" minOccurs="0"/>
+            <xs:element name="originCriterion" type="xs:string" minOccurs="0"/>
+            <xs:element name="harmonisedSystemSubHeadingCode" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="decisionLSVAType">
+        <xs:all>
+            <xs:element name="assessmentNoticeHr" type="xs:string" minOccurs="0"/>
+            <xs:element name="assessmentNoticeDate" type="xs:date" minOccurs="0"/>
+            <xs:element name="period" type="xs:string" minOccurs="0"/>
+            <xs:element name="serviceProvider" type="xs:string" minOccurs="0"/>
+            <xs:element name="objectionDecision" type="objectionDecisionType" minOccurs="0"/>
+            <xs:element name="nmtsDecisionInformation" type="nmtsDecisionInformationType" minOccurs="0"/>
+            <xs:element name="totalAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalDistanceDeclared" type="xs:string" minOccurs="0" />
+            <xs:element name="totalDistanceAssessed" type="xs:string" minOccurs="0" />
+            <xs:element name="decisionDetails" type="decisionDetailsType" minOccurs="0"/>
+            <xs:element name="vehicleInformationLSVA" type="vehicleInformationLSVAType" minOccurs="0"/>
+            <xs:element name="declaredVehicleInformationLSVA" type="vehicleInformationLSVAType" minOccurs="0"/>
+            <xs:element name="footNotes" type="footNotesType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="registrationInformationLSVAType">
+        <xs:all>
+            <xs:element name="nmtsRegistrationLSVA" type="nmtsRegistrationLSVAType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="nmtsDecisionInformationType">
+        <xs:all>
+            <xs:element name="assessmentVersion" type="xs:int"/>
+            <xs:element name="registrationNumber" type="xs:string"/>
+            <xs:element name="tripStart" type="borderStationType" minOccurs="0"/>
+            <xs:element name="tripEnd" type="borderStationType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <!-- ROCH (29.01.2025) -->
+    <xs:complexType name="nmtsRegistrationLSVAType">
+        <xs:all>
+            <xs:element name="receiptId" type="xs:string" minOccurs="0"/>
+            <xs:element name="dateOfIssue" type="xs:date" minOccurs="0"/>
+            <xs:element name="declaredVehicleInformationLSVA" type="declaredVehicleInformationLSVAType" minOccurs="0"/>
+            <xs:element name="decisionDetails" type="decisionDetailsType" minOccurs="0"/>
+            <xs:element name="expectedEntryDate" type="xs:date" minOccurs="0"/>
+            <xs:element name="expectedExitDate" type="xs:date" minOccurs="0"/>
+            <!-- ROCH (10.02.2025) Gemaess Telefon mit Ioan. -->
+            <xs:element name="qrCode" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <!-- ROCH (29.01.2025) -->
+    <xs:complexType name="declaredVehicleInformationLSVAType">
+        <xs:all>
+            <xs:element name="lpn" type="xs:string" minOccurs="0"/>
+            <xs:element name="lpnCountry" type="xs:string" minOccurs="0"/>
+            <xs:element name="euroValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="tariff" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="borderStationType">
+        <xs:all>
+            <xs:element name="borderStationName" type="xs:string"/>
+            <xs:element name="crossingDate" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="objectionDecisionType">
+        <xs:all>
+            <xs:element name="decisionAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="predecessor" type="predecessorType" minOccurs="0"/>
+            <xs:element name="decision" type="subDecisionType" minOccurs="0"/>
+            <xs:element name="explanation" type="explanationType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="predecessorType">
+        <xs:all>
+            <xs:element name="assessmentNoticeHr" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalAmountDifference" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="subDecisionType">
+        <xs:all>
+            <xs:element name="decisionText" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="explanationType">
+        <xs:all>
+            <xs:element name="explanationText" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="decisionDetailsType">
+        <xs:sequence>
+            <xs:element name="decisionDetail" type="decisionDetailType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="decisionDetailType">
+        <xs:all>
+            <xs:element name="noticeEntryDate" type="xs:date"/>
+            <xs:element name="glsvaDeclared" type="xs:string"/>
+            <xs:element name="fnGlsvaDeclared" type="xs:string"/>
+            <xs:element name="distanceDeclared" type="xs:string"/>
+            <xs:element name="fnDistanceDeclared" type="xs:string"/>
+            <xs:element name="glsvaAssessed" type="xs:string"/>
+            <xs:element name="fnGlsvaAssessed" type="xs:string"/>
+            <xs:element name="distanceAssessed" type="xs:string"/>
+            <xs:element name="fnDistanceAssessed" type="xs:string"/>
+            <xs:element name="tariff" type="xs:string"/>
+            <xs:element name="taxPercentage" type="xs:string"/>
+            <xs:element name="amount" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="footNotesType">
+        <xs:sequence>
+            <xs:element name="footNote" type="footNoteType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="footNoteType">
+        <xs:all>
+            <xs:element name="nr" type="xs:string"/>
+            <xs:element name="text" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="vehicleInformationLSVAType">
+        <xs:all>
+            <xs:element name="vin" type="xs:string" minOccurs="0"/>
+            <xs:element name="lpn" type="xs:string" minOccurs="0"/>
+            <xs:element name="lpnCountry" type="xs:string" minOccurs="0"/>
+            <xs:element name="euroValue" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="informationType">
+        <xs:sequence>
+            <xs:any minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="questionnaireType">
+        <xs:sequence>
+            <xs:any minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="requestType">
+        <xs:sequence>
+            <xs:any minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="confirmationType">
+        <xs:sequence>
+            <xs:any minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="notificationType">
+        <xs:sequence>
+            <xs:any minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="businesspartnerIdsType">
+        <xs:all>
+            <xs:element name="foreignId" type="xs:string" minOccurs="0"/>
+            <xs:element name="dunsNr" type="xs:int" minOccurs="0"/>
+            <xs:element name="burId" type="xs:string" minOccurs="0"/>
+            <xs:element name="noga" type="xs:string" minOccurs="0"/>
+            <xs:element name="uidHe" type="xs:string" minOccurs="0"/>
+            <xs:element name="uidOe" type="xs:string" minOccurs="0"/>
+            <xs:element name="BUP001" type="xs:int" minOccurs="0"/>
+            <xs:element name="ZXG001" type="xs:string" minOccurs="0"/>
+            <xs:element name="ZXG002" type="xs:string" minOccurs="0"/>
+            <xs:element name="ZXG003" type="xs:string" minOccurs="0"/>
+            <xs:element name="ZXG004" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="onboardingType">
+        <xs:all>
+            <xs:element name="code" type="codeType" minOccurs="0"/>
+            <xs:element name="roles" type="rolesType" minOccurs="0"/>
+            <xs:element name="branchAddress" type="branchAddressType" minOccurs="0"/>
+            <xs:element name="forAttentionOf" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="codeType">
+        <xs:all>
+            <xs:element name="value" type="xs:string" minOccurs="0"/>
+            <xs:element name="validTo" type="xs:date" minOccurs="0"/>
+            <xs:element name="url" type="xs:anyURI" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="rolesType">
+        <xs:sequence>
+            <xs:element name="role" type="roleType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="roleType">
+        <xs:all>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="branchAddressType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="organisation" type="xs:string" minOccurs="0"/>
+            <xs:element name="firstname" type="xs:string" minOccurs="0"/>
+            <xs:element name="lastname" type="xs:string" minOccurs="0"/>
+            <xs:element name="coName" type="xs:string" minOccurs="0"/>
+            <xs:element name="street" type="xs:string" minOccurs="0"/>
+            <xs:element name="streetNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="postalcode" type="xs:string" minOccurs="0"/>
+            <xs:element name="postboxNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="postboxCity" type="xs:string" minOccurs="0"/>
+            <xs:element name="postboxPostalcode" type="xs:string" minOccurs="0"/>
+            <xs:element name="city" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="region" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="goodsDeclarationType">
+        <xs:all>
+            <xs:element name="accessCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="borderCrossingDirection" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfEnrollment" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfEnrollment2" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfEnrollment3" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfDestination" type="xs:string" minOccurs="0"/>
+            <xs:element name="additionalInfo" type="xs:string" minOccurs="0"/>
+            <xs:element name="journeyID" type="xs:string" minOccurs="0"/>
+            <xs:element name="goodsDeclarationReference" type="xs:string" minOccurs="0"/>
+            <xs:element name="version" type="xs:string" minOccurs="0"/>
+            <xs:element name="status" type="xs:string" minOccurs="0"/>
+            <xs:element name="traderReference" type="xs:string" minOccurs="0"/>
+            <xs:element name="numberPlate" type="xs:string" minOccurs="0"/>
+            <xs:element name="trailer1PlateNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="trailer2PlateNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="customsOffice" type="xs:string" minOccurs="0"/>
+            <xs:element name="activatedAt" type="xs:string" minOccurs="0"/>
+            <xs:element name="assessedAt" type="xs:string" minOccurs="0"/>
+            <xs:element name="createdAt" type="xs:string" minOccurs="0"/>
+            <xs:element name="transportMean" type="xs:string" minOccurs="0"/>
+            <xs:element name="previousDocument" type="xs:string" minOccurs="0"/>
+            <xs:element name="incoterms" type="xs:string" minOccurs="0"/>
+            <xs:element name="numberOfPositions" type="xs:string" minOccurs="0"/>
+            <xs:element name="invalidationReasonDescription" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalNumberOfPackages" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalGrossMass" type="xs:string" minOccurs="0"/>
+            <xs:element name="borderValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="inputControl" type="xs:string" minOccurs="0"/>
+            <xs:element name="goodsProvision" type="xs:string" minOccurs="0"/>
+            <xs:element name="partialDelivery" type="xs:string" minOccurs="0"/>
+            <xs:element name="preference" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumberUCR" type="xs:string" minOccurs="0"/>
+            <xs:element name="transportEquipment" type="xs:string" minOccurs="0"/>
+            <xs:element name="seal" type="xs:string" minOccurs="0"/>
+            <xs:element name="transportDocument" type="xs:string" minOccurs="0"/>
+            <xs:element name="supportingDocument" type="xs:string" minOccurs="0"/>
+            <xs:element name="additionalInformation" type="xs:string" minOccurs="0"/>
+            <xs:element name="traderAtDepartureReferenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfDispatch" type="xs:string" minOccurs="0"/>
+            <xs:element name="containerIndicator" type="xs:string" minOccurs="0"/>
+            <xs:element name="containerNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="exporter" type="exporterType" minOccurs="0"/>
+            <xs:element name="consignor" type="consignorType" minOccurs="0"/>
+            <xs:element name="consignee" type="consigneeType" minOccurs="0"/>
+            <xs:element name="carrier" type="carrierType" minOccurs="0"/>
+            <xs:element name="importer" type="importerType" minOccurs="0"/>
+            <xs:element name="customsClearanceCosts" type="customsClearanceCostsType" minOccurs="0"/>
+            <xs:element name="freightCosts" type="freightCostsType" minOccurs="0"/>
+            <xs:element name="vatInvoiceRecipient" type="vatInvoiceRecipientType" minOccurs="0"/>
+            <xs:element name="additionalSupplyChainActors" type="additionalSupplyChainActorsType" minOccurs="0"/>
+            <xs:element name="taxes" type="taxesType" minOccurs="0"/>
+            <xs:element name="representative" type="representativeType" minOccurs="0"/>
+            <xs:element name="customsInvoiceRecipient" type="customsInvoiceRecipientType" minOccurs="0"/>
+            <xs:element name="traderAtDeparture" type="traderAtDepartureType" minOccurs="0"/>
+            <xs:element name="goodsDeclarations" type="goodsDeclarationsType" minOccurs="0"/>
+            <xs:element name="invoiceValueTotal" type="xs:string" minOccurs="0"/>
+            <xs:element name="partialShipment" type="partialShipmentType" minOccurs="0"/>
+            <xs:element name="inWareHouse" type="xs:string" minOccurs="0"/>
+            <xs:element name="obligations" type="obligationsType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="additionalSupplyChainActorsType">
+        <xs:sequence minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="additionalSupplyChainActor" type="additionalSupplyChainActorType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="additionalSupplyChainActorType">
+        <xs:all>
+            <xs:element name="additionalSupplyChainActor1" type="additionalSupplyChainType" minOccurs="0"/>
+            <xs:element name="additionalSupplyChainActor2" type="additionalSupplyChainType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="additionalSupplyChainType">
+        <xs:all>
+            <xs:element name="address" type="xs:string"/>
+            <xs:element name="uid" type="xs:string"/>
+            <xs:element name="gpid" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="referenceNumber" type="xs:string"/>
+            <xs:element name="careOf" type="xs:string"/>
+            <xs:element name="role" type="xs:string"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="exporterType">
+        <xs:all>
+            <xs:element name="aeo" type="xs:string" minOccurs="0"/>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="gpId" type="xs:string" minOccurs="0"/>
+            <xs:element name="uid" type="xs:string" minOccurs="0"/>
+            <xs:element name="accessCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="vatNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="importerType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="gpId" type="xs:string" minOccurs="0"/>
+            <xs:element name="uid" type="xs:string" minOccurs="0"/>
+            <xs:element name="aeo" type="xs:string" minOccurs="0"/>
+            <xs:element name="vatNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="customsClearanceCostsType">
+        <xs:all>
+            <xs:element name="amount" type="xs:string" minOccurs="0"/>
+            <xs:element name="currency" type="xs:string" minOccurs="0"/>
+            <xs:element name="rate" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="vatInvoiceRecipientType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="gpId" type="xs:string" minOccurs="0"/>
+            <xs:element name="uid" type="xs:string" minOccurs="0"/>
+            <xs:element name="aeo" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="vatNumber" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="consignorType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="gpId" type="xs:string" minOccurs="0"/>
+            <xs:element name="uid" type="xs:string" minOccurs="0"/>
+            <xs:element name="accessCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="aeo" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="consigneeType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="gpId" type="xs:string" minOccurs="0"/>
+            <xs:element name="uid" type="xs:string" minOccurs="0"/>
+            <xs:element name="accessCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="aeo" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="carrierType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="gpId" type="xs:string" minOccurs="0"/>
+            <xs:element name="uid" type="xs:string" minOccurs="0"/>
+            <xs:element name="accessCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="representativeType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="gpId" type="xs:string" minOccurs="0"/>
+            <xs:element name="uid" type="xs:string" minOccurs="0"/>
+            <xs:element name="accessCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="aeo" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="customsInvoiceRecipientType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="gpId" type="xs:string" minOccurs="0"/>
+            <xs:element name="uid" type="xs:string" minOccurs="0"/>
+            <xs:element name="accessCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="partialShipmentType">
+        <xs:all>
+            <xs:element name="first" type="xs:string" minOccurs="0"/>
+            <xs:element name="firstReferenceNumber" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="traderAtDepartureType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="gpId" type="xs:string" minOccurs="0"/>
+            <xs:element name="uid" type="xs:string" minOccurs="0"/>
+            <xs:element name="accessCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="freightCostsType">
+        <xs:sequence>
+            <xs:element name="freightCost" type="freightCostType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="freightCostType">
+        <xs:sequence>
+            <xs:element name="type" type="xs:string"/>
+            <xs:element name="amount" type="xs:string"/>
+            <xs:element name="currency" type="xs:string"/>
+            <xs:element name="currencyAmount" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="obligationsType">
+        <xs:sequence>
+            <xs:element name="obligation" type="obligationType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="obligationType">
+        <xs:sequence>
+            <xs:element name="positions" type="xs:string"/>
+            <xs:element name="title" type="xs:string"/>
+            <xs:element name="information" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="taxesType">
+        <xs:sequence>
+            <xs:element name="taxesTotal" type="xs:string" minOccurs="0"/>
+            <xs:element name="vatTotal" type="xs:string" minOccurs="0"/>
+            <xs:element name="total" type="xs:string" minOccurs="0"/>
+            <xs:element name="tax" type="goodsDeclarationTaxType" maxOccurs="unbounded"/>
+            <xs:element name="amountTotal" type="goodsDeclarationTaxType" minOccurs="0"/>
+            <xs:element name="totalVAT" type="goodsDeclarationTaxType" minOccurs="0"/>
+            <xs:element name="customsTotal" type="goodsDeclarationTaxType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="goodsDeclarationTaxType">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="currency" type="xs:string"/>
+            <xs:element name="amount" type="xs:string"/>
+            <xs:element name="amountOld" type="xs:string" minOccurs="0"/>
+            <xs:element name="amountNew" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="goodsDeclarationsType">
+        <xs:sequence minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="goodsDeclarationPosition" type="goodsDeclarationPositionType" minOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="goodsDeclarationPositionType">
+        <xs:all>
+            <xs:element name="positionNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="customsNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="controlCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="netMass" type="xs:string" minOccurs="0"/>
+            <xs:element name="grossMass" type="xs:string" minOccurs="0"/>
+            <xs:element name="borderValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfDestination" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfOrigin" type="xs:string" minOccurs="0"/>
+            <xs:element name="restrictionObligation" type="xs:string" minOccurs="0"/>
+            <xs:element name="customsFavourCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfProduction" type="xs:string" minOccurs="0"/>
+            <xs:element name="invoiceValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="reasonTaxExemption" type="xs:string" minOccurs="0"/>
+            <xs:element name="netAssessment" type="xs:string" minOccurs="0"/>
+            <xs:element name="netWeight" type="xs:string" minOccurs="0"/>
+            <xs:element name="tareSupplement" type="xs:string" minOccurs="0"/>
+            <xs:element name="netWeightUsage" type="xs:string" minOccurs="0"/>
+            <xs:element name="additionalCharges" type="xs:string" minOccurs="0"/>
+            <xs:element name="additionalTaxes" type="xs:string" minOccurs="0"/>
+            <xs:element name="preference" type="xs:string" minOccurs="0"/>
+            <xs:element name="tradingGoods" type="xs:string" minOccurs="0"/>
+            <xs:element name="supplementaryUnits" type="xs:string" minOccurs="0"/>
+            <xs:element name="customsLawObligation" type="xs:string" minOccurs="0"/>
+            <xs:element name="permitObligation" type="xs:string" minOccurs="0"/>
+            <xs:element name="goodsDeclarationForeign" type="xs:string" minOccurs="0"/>
+            <xs:element name="mRNInternational" type="xs:string" minOccurs="0"/>
+            <xs:element name="declaration" type="xs:string" minOccurs="0"/>
+            <xs:element name="packagings" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalWeight" type="xs:string" minOccurs="0"/>
+            <xs:element name="selection" type="xs:string" minOccurs="0"/>
+            <xs:element name="invoiceCurrency" type="xs:string" minOccurs="0"/>
+            <xs:element name="compensationType" type="xs:string" minOccurs="0"/>
+            <xs:element name="additionalInformation" type="xs:string" minOccurs="0"/>
+            <xs:element name="cUSCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="uNNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="referemceNumbeUCR" type="xs:string" minOccurs="0"/>
+            <xs:element name="ownPropulsion" type="xs:string" minOccurs="0"/>
+            <xs:element name="refund" type="xs:string" minOccurs="0"/>
+            <xs:element name="restriction" type="xs:string" minOccurs="0"/>
+            <xs:element name="additionalInformationRestriction" type="xs:string" minOccurs="0"/>
+            <xs:element name="permitOwner" type="xs:string" minOccurs="0"/>
+            <xs:element name="repair" type="xs:string" minOccurs="0"/>
+            <xs:element name="refinementType" type="xs:string" minOccurs="0"/>
+            <xs:element name="refinementSupervisionCustomsOffice" type="xs:string" minOccurs="0"/>
+            <xs:element name="refinementAccountingType" type="xs:string" minOccurs="0"/>
+            <xs:element name="refinementProcessType" type="xs:string" minOccurs="0"/>
+            <xs:element name="refinementReason" type="xs:string" minOccurs="0"/>
+            <xs:element name="previousDocument" type="xs:string" minOccurs="0"/>
+            <xs:element name="transportDocument" type="xs:string" minOccurs="0"/>
+            <xs:element name="supportingDocument" type="xs:string" minOccurs="0"/>
+            <xs:element name="additionalFees" type="xs:string" minOccurs="0"/>
+            <xs:element name="taxes" type="goodsDeclarationPositionTaxesType" minOccurs="0"/>
+            <xs:element name="restrictions" type="goodsDeclarationPositionRestrictionsType" minOccurs="0"/>
+            <xs:element name="refinements" type="goodsDeclarationPositionRefinementsType" minOccurs="0"/>
+            <xs:element name="goodsDeclarationPositionDetails" type="goodsDeclarationPositionDetailsType" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="goodsDeclarationPositionDetailsType">
+        <xs:sequence minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="goodsDeclarationPositionDetail" type="goodsDeclarationPositionDetailType" minOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="goodsDeclarationPositionDetailType">
+        <xs:all>
+            <xs:element name="declaration" type="xs:string" minOccurs="0"/>
+            <xs:element name="positionNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="numberOfPackaging" type="xs:string" minOccurs="0"/>
+            <xs:element name="typeOfPackaging" type="xs:string" minOccurs="0"/>
+            <xs:element name="goodsDeclarationDescription" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalWeightPosition" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="goodsDeclarationPositionRestrictionsType">
+        <xs:sequence minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="restriction" type="restrictionType" minOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="restrictionType">
+        <xs:all>
+            <xs:element name="restrictionCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="permitNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="additionalInformation" type="xs:string" minOccurs="0"/>
+            <xs:element name="code" type="xs:string" minOccurs="0"/>
+            <xs:element name="permitExceptionReason" type="xs:string" minOccurs="0"/>
+            <xs:element name="permitOwner" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="goodsDeclarationPositionRefinementsType">
+        <xs:sequence minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="refinement" type="refinementType" minOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="refinementType">
+        <xs:all>
+            <xs:element name="accountingType" type="xs:string" minOccurs="0"/>
+            <xs:element name="processType" type="xs:string" minOccurs="0"/>
+            <xs:element name="reason" type="xs:string" minOccurs="0"/>
+            <xs:element name="supervisionCustomsOffice" type="xs:string" minOccurs="0"/>
+            <xs:element name="type" type="xs:string" minOccurs="0"/>
+            <xs:element name="repair" type="xs:string" minOccurs="0"/>
+            <xs:element name="reimportationDeadline" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="goodsDeclarationPositionTaxesType">
+        <xs:sequence>
+            <xs:element name="totalAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="tax" type="taxType" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="taxType">
+        <xs:all>
+            <xs:element name="type" type="xs:string" minOccurs="0"/>
+            <xs:element name="base" type="xs:string" minOccurs="0"/>
+            <xs:element name="rate" type="xs:string" minOccurs="0"/>
+            <xs:element name="value" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <!-- Passar Transit/Security Accompnying Document (Versandbegleitdokument Durchfuhr) -->
+    <xs:complexType name="passarTransitTsadType">
+        <xs:sequence>
+            <xs:element name="mrn" type="xs:string" minOccurs="0"/>
+            <xs:element name="declarationType" type="xs:string" minOccurs="0"/>
+            <xs:element name="security" type="xs:string" minOccurs="0"/>
+            <xs:element name="bindingItinerary" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfDeparture" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfDestination" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalGrossMass" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalNetMass" type="xs:string" minOccurs="0"/>
+            <xs:element name="numberOfPages" type="xs:string" minOccurs="0"/>
+            <xs:element name="numberOfPositions" type="xs:string" minOccurs="0"/>
+            <xs:element name="numberOfPackages" type="xs:string" minOccurs="0"/>
+            <xs:element name="tariffNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="declarationGoodsItemNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="positionNote1" type="xs:string" minOccurs="0"/>
+            <xs:element name="positionNote2" type="xs:string" minOccurs="0"/>
+            <xs:element name="modeOfTransportAtTheBorder" type="xs:string" minOccurs="0"/>
+            <xs:element name="specificCircumstanceIndicator" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumberUCR" type="xs:string" minOccurs="0"/>
+            <xs:element name="conveyanceReferenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="routingOfConsignment" type="xs:string" minOccurs="0"/>
+            <xs:element name="placeOfLoading" type="xs:string" minOccurs="0"/>
+            <xs:element name="placeOfUnloading" type="xs:string" minOccurs="0"/>
+            <xs:element name="transportCharges" type="xs:string" minOccurs="0"/>
+            <xs:element name="estimatedArrivalOoTra" type="xs:string" minOccurs="0"/>
+            <xs:element name="previousDocument" type="xs:string" minOccurs="0"/>
+            <xs:element name="placeOfLoadingLocation" type="xs:string" minOccurs="0"/>
+            <xs:element name="placeOfLoadingCountry" type="xs:string" minOccurs="0"/>
+            <xs:element name="placeOfLoadingUnLocode" type="xs:string" minOccurs="0"/>
+            <xs:element name="placeOfUnLoadingLocation" type="xs:string" minOccurs="0"/>
+            <xs:element name="placeOfUnLoadingCountry" type="xs:string" minOccurs="0"/>
+            <xs:element name="placeOfUnLoadingUnLocode" type="xs:string" minOccurs="0"/>
+            <xs:element name="guaranteeType" type="xs:string" minOccurs="0"/>
+            <xs:element name="guaranteeNotValidIn" type="xs:string" minOccurs="0"/>
+            <xs:element name="customsOfficeOfTransitDeclared" type="xs:string" minOccurs="0"/>
+            <xs:element name="customsOfficeOfExitDeclared" type="xs:string" minOccurs="0"/>
+            <xs:element name="consignor" type="consignorTsadMainType" minOccurs="0"/>
+            <xs:element name="consignee" type="consigneeTsadMainType" minOccurs="0"/>
+            <xs:element name="representative" type="representativeTsadMainType" minOccurs="0"/>
+            <xs:element name="additionalSupplyChainActor" type="additionalSupplyChainActorTsadMainType" minOccurs="0"/>
+            <xs:element name="transportDocument" type="transportDocumentTsadMainType" minOccurs="0"/>
+            <xs:element name="additionalReference" type="additionalReferenceTsadMainType" minOccurs="0"/>
+            <xs:element name="additionalInformation" type="additionalInformationTsadMainType" minOccurs="0"/>
+            <xs:element name="guarantee1" type="guarantee1TsadMainType" minOccurs="0"/>
+            <xs:element name="guarantee2" type="guarantee2TsadMainType" minOccurs="0"/>
+            <xs:element name="guarantee3" type="guarantee3TsadMainType" minOccurs="0"/>
+            <xs:element name="guarantee4" type="guarantee4TsadMainType" minOccurs="0"/>
+            <xs:element name="holderOfTheTransitProcedure" type="holderOfTheTransitProcedureTsadMainType" minOccurs="0"/>
+            <xs:element name="carrier" type="carrierTsadMainType" minOccurs="0"/>
+            <xs:element name="departureTransportMeans" type="departureTransportMeansTsadMainType" minOccurs="0"/>
+            <xs:element name="activeBorderTransportMeans" type="activeBorderTransportMeansTsadMainType" minOccurs="0"/>
+            <xs:element name="customsOfficeOfDeparture" type="customsOfficeOfDepartureTsadMainType" minOccurs="0"/>
+            <xs:element name="customsOfficeOfDestination" type="customsOfficeOfDestinationTsadMainType" minOccurs="0"/>
+            <xs:element name="customsOfficeOfTransit" type="customsOfficeOfTransitTsadMainType" minOccurs="0"/>
+            <xs:element name="guarantee" type="guaranteeTsadMainType" minOccurs="0"/>
+            <xs:element name="controlResultOoDep" type="controlResultOoDepTsadMainType" minOccurs="0"/>
+            <xs:element name="packaging" type="packagingTsadMainType" minOccurs="0"/>
+            <xs:element name="supportingDocument" type="supportingDocumentTsadMainType" minOccurs="0"/>
+            <xs:element name="previousDocuments" type="previousDocumentsTsadMainType" minOccurs="0"/>
+            <xs:element name="transportEquipment" type="transportEquipmentMainType" minOccurs="0"/>
+            <xs:element name="returnReceipt" type="returnReceiptTsadMainType" minOccurs="0"/>
+            <xs:element name="tsadPositions" type="passarTransitTsadPositionsType" minOccurs="0" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="consignorTsadMainType">
+        <xs:all>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow2" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow3" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow4" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow5" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="consigneeTsadMainType">
+        <xs:all>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow2" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow3" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow4" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow5" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="additionalReferenceTsadMainType">
+        <xs:all>
+            <xs:element name="row1" type="xs:string" minOccurs="0"/>
+            <xs:element name="row2" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="additionalInformationTsadMainType">
+        <xs:all>
+            <xs:element name="row1" type="xs:string" minOccurs="0"/>
+            <xs:element name="row2" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="representativeTsadMainType">
+        <xs:all>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="contact1" type="xs:string" minOccurs="0"/>
+            <xs:element name="contact2" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="additionalSupplyChainActorTsadMainType">
+        <xs:all>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="role" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="transportDocumentTsadMainType">
+        <xs:all>
+            <xs:element name="row1" type="xs:string" minOccurs="0"/>
+            <xs:element name="row2" type="xs:string" minOccurs="0"/>
+            <xs:element name="row3" type="xs:string" minOccurs="0"/>
+            <xs:element name="row4" type="xs:string" minOccurs="0"/>
+            <xs:element name="row5" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="guarantee1TsadMainType">
+        <xs:all>
+            <xs:element name="type" type="xs:string" minOccurs="0"/>
+            <xs:element name="reference" type="xs:string" minOccurs="0"/>
+            <xs:element name="otherReference" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="guarantee2TsadMainType">
+        <xs:all>
+            <xs:element name="type" type="xs:string" minOccurs="0"/>
+            <xs:element name="reference" type="xs:string" minOccurs="0"/>
+            <xs:element name="otherReference" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="guarantee3TsadMainType">
+        <xs:all>
+            <xs:element name="type" type="xs:string" minOccurs="0"/>
+            <xs:element name="reference" type="xs:string" minOccurs="0"/>
+            <xs:element name="otherReference" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="guarantee4TsadMainType">
+        <xs:all>
+            <xs:element name="type" type="xs:string" minOccurs="0"/>
+            <xs:element name="reference" type="xs:string" minOccurs="0"/>
+            <xs:element name="otherReference" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="holderOfTheTransitProcedureTsadMainType">
+        <xs:all>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow2" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow3" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="text" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="carrierTsadMainType">
+        <xs:all>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow2" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow3" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="departureTransportMeansTsadMainType">
+        <xs:all>
+            <xs:element name="transportMeanRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="transportMeanRow2" type="xs:string" minOccurs="0"/>
+            <xs:element name="nationality" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="activeBorderTransportMeansTsadMainType">
+        <xs:all>
+            <xs:element name="transportMeanRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="nationality" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="customsOfficeOfDepartureTsadMainType">
+        <xs:all>
+            <xs:element name="officeOfDepartureRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="officeOfDepartureRow2" type="xs:string" minOccurs="0"/>
+            <xs:element name="officeOfDepartureRow3" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="customsOfficeOfDestinationTsadMainType">
+        <xs:all>
+            <xs:element name="officeOfDestinationRow1" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="customsOfficeOfTransitTsadMainType">
+        <xs:all>
+            <xs:element name="officeOfTransit1" type="xs:string" minOccurs="0"/>
+            <xs:element name="officeOfTransit2" type="xs:string" minOccurs="0"/>
+            <xs:element name="officeOfTransit3" type="xs:string" minOccurs="0"/>
+            <xs:element name="officeOfTransit4" type="xs:string" minOccurs="0"/>
+            <xs:element name="officeOfTransit5" type="xs:string" minOccurs="0"/>
+            <xs:element name="officeOfTransit6" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="guaranteeTsadMainType">
+        <xs:all>
+            <xs:element name="guaranteeRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="guaranteeRow2" type="xs:string" minOccurs="0"/>
+            <xs:element name="guaranteeCode" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="controlResultOoDepTsadMainType">
+        <xs:all>
+            <xs:element name="controlResult" type="xs:string" minOccurs="0"/>
+            <xs:element name="sealRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="sealRow2" type="xs:string" minOccurs="0"/>
+            <xs:element name="limitDate" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="packagingTsadMainType">
+        <xs:all>
+            <xs:element name="pack1" type="xs:string" minOccurs="0"/>
+            <xs:element name="pack2" type="xs:string" minOccurs="0"/>
+            <xs:element name="pack3" type="xs:string" minOccurs="0"/>
+            <xs:element name="goodsDescription" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="supportingDocumentTsadMainType">
+        <xs:all>
+            <xs:element name="document1" type="xs:string" minOccurs="0"/>
+            <xs:element name="document2" type="xs:string" minOccurs="0"/>
+            <xs:element name="document3" type="xs:string" minOccurs="0"/>
+            <xs:element name="document4" type="xs:string" minOccurs="0"/>
+            <xs:element name="row1" type="xs:string" minOccurs="0"/>
+            <xs:element name="row2" type="xs:string" minOccurs="0"/>
+            <xs:element name="row3" type="xs:string" minOccurs="0"/>
+            <xs:element name="row4" type="xs:string" minOccurs="0"/>
+            <xs:element name="row5" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="previousDocumentsTsadMainType">
+        <xs:all>
+            <xs:element name="row1" type="xs:string" minOccurs="0"/>
+            <xs:element name="row2" type="xs:string" minOccurs="0"/>
+            <xs:element name="row3" type="xs:string" minOccurs="0"/>
+            <xs:element name="row4" type="xs:string" minOccurs="0"/>
+            <xs:element name="row5" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="transportEquipmentMainType">
+        <xs:all>
+            <xs:element name="row1" type="xs:string" minOccurs="0"/>
+            <xs:element name="row2" type="xs:string" minOccurs="0"/>
+            <xs:element name="row3" type="xs:string" minOccurs="0"/>
+            <xs:element name="row4" type="xs:string" minOccurs="0"/>
+            <xs:element name="container" type="xs:string" minOccurs="0"/>
+            <xs:element name="containerIndicator" type="xs:string" minOccurs="0"/>
+            <xs:element name="seal1" type="xs:string" minOccurs="0"/>
+            <xs:element name="seal2" type="xs:string" minOccurs="0"/>
+            <xs:element name="seal3" type="xs:string" minOccurs="0"/>
+            <xs:element name="seal4" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="returnReceiptTsadMainType">
+        <xs:all>
+            <xs:element name="note1" type="xs:string" minOccurs="0"/>
+            <xs:element name="note2" type="xs:string" minOccurs="0"/>
+            <xs:element name="note3" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="passarTransitTsadPositionsType">
+        <xs:sequence minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="tsadPosition" type="passarTransitTsadPositionType" minOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="passarTransitTsadPositionType">
+        <xs:all>
+            <xs:element name="positionNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="declarationType" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfDeparture" type="xs:string" minOccurs="0"/>
+            <xs:element name="countryOfDestination" type="xs:string" minOccurs="0"/>
+            <xs:element name="tariffNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="goodsDescription" type="xs:string" minOccurs="0"/>
+            <xs:element name="grossMass" type="xs:string" minOccurs="0"/>
+            <xs:element name="netMass" type="xs:string" minOccurs="0"/>
+            <xs:element name="previousDocument" type="xs:string" minOccurs="0"/>
+            <xs:element name="container" type="xs:string" minOccurs="0"/>
+            <xs:element name="referenceNumberUCR" type="xs:string" minOccurs="0"/>
+            <xs:element name="declarationGoodsItemNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="goodsItemNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="additionalReference" type="xs:string" minOccurs="0"/>
+            <xs:element name="additionalInformation" type="xs:string" minOccurs="0"/>
+            <xs:element name="transportDocument" type="xs:string" minOccurs="0"/>
+            <xs:element name="cusCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="methodOfPayment" type="xs:string" minOccurs="0"/>
+            <xs:element name="supplementaryUnits" type="xs:string" minOccurs="0"/>
+            <xs:element name="consignee" type="consigneeTsadPositionType" minOccurs="0"/>
+            <xs:element name="consignor" type="consignorTsadPositionType" minOccurs="0"/>
+            <xs:element name="packaging" type="packagingTsadPositionType" minOccurs="0"/>
+            <xs:element name="supportingDocument" type="supportingDocumentTsadPositionType" minOccurs="0"/>
+            <xs:element name="addtionalSupplyChainActor" type="addtionalSupplyChainActorTsadPositionType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="consigneeTsadPositionType">
+        <xs:all>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow2" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow3" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="consignorTsadPositionType">
+        <xs:all>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow1" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow2" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow3" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow4" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressRow5" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="packagingTsadPositionType">
+        <xs:all>
+            <xs:element name="pack1" type="xs:string" minOccurs="0"/>
+            <xs:element name="pack2" type="xs:string" minOccurs="0"/>
+            <xs:element name="pack3" type="xs:string" minOccurs="0"/>
+            <xs:element name="pack4" type="xs:string" minOccurs="0"/>
+            <xs:element name="pack5" type="xs:string" minOccurs="0"/>
+            <xs:element name="pack6" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="supportingDocumentTsadPositionType">
+        <xs:all>
+            <xs:element name="document1" type="xs:string" minOccurs="0"/>
+            <xs:element name="document2" type="xs:string" minOccurs="0"/>
+            <xs:element name="document3" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="addtionalSupplyChainActorTsadPositionType">
+        <xs:all>
+            <xs:element name="identificationNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="role" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="passarTransitDeclarationSubmittedType">
+        <xs:all>
+            <xs:element name="declarationDateAndTime" type="xs:string"/>
+            <xs:element name="mrn" type="xs:string"/>
+            <xs:element name="reference" type="xs:string"/>
+            <xs:element name="totalNumberOfPackages" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalGrossMass" type="xs:string" minOccurs="0"/>
+            <xs:element name="timeLimitForTransit" type="xs:string" minOccurs="0"/>
+            <xs:element name="consignor" type="xs:string" minOccurs="0"/>
+            <xs:element name="consignee" type="xs:string" minOccurs="0"/>
+            <xs:element name="customsOfficeOfDestination" type="xs:string" minOccurs="0"/>
+            <xs:element name="containerIdentificationNumber" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="supplementsType">
+        <xs:sequence>
+            <xs:element name="supplement" type="supplementType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="supplementType">
+        <xs:sequence>
+            <!-- either filename or file as base64 encoded string -->
+            <!--      <xs:choice> -->
+            <xs:element name="supplementId" type="xs:string"/>
+            <xs:element name="supplementType" type="xs:string"/>
+            <xs:element name="supplementFilename" type="xs:string"/>
+            <xs:element name="supplementTitle" type="xs:string"/>
+            <xs:element name="supplementName" type="xs:string"/>
+            <xs:element name="supplementBase64" type="xs:base64Binary"/>
+            <!--     </xs:choice> -->
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="preziusType">
+        <xs:sequence>
+            <xs:element name="identification" type="identificationType" minOccurs="0"/>
+            <xs:element name="costsSummary" type="costsSummaryType" minOccurs="0"/>
+            <xs:element name="registration" type="registrationType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="identificationType">
+        <xs:sequence>
+            <xs:element name="hallmarkingOrder" type="hallmarkingOrderType" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="analysis" type="analysisType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="hallmarkingOrderType">
+        <xs:sequence>
+            <xs:element name="businessId" type="xs:string"/>
+            <xs:element name="position" type="xs:string"/>
+            <xs:element name="positionCount" type="xs:string"/>
+            <xs:element name="batchCount" type="xs:string"/>
+            <xs:element name="pieceCount" type="xs:string"/>
+            <xs:element name="clientReference" type="xs:string"/>
+            <xs:element name="client" type="xs:string"/>
+            <xs:element name="authorisedMandator" type="xs:string"/>
+            <xs:element name="office" type="xs:string"/>
+            <xs:element name="certifiedMaterial" type="xs:string"/>
+            <xs:element name="hallmarking" type="xs:string"/>
+            <xs:element name="goodsType" type="xs:string"/>
+            <xs:element name="internationalPunching" type="xs:string"/>
+            <xs:element name="hallmarkingMethod" type="xs:string"/>
+            <xs:element name="metals" type="xs:string"/>
+            <xs:element name="tool" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="analysisType">
+        <xs:sequence>
+            <xs:element name="businessId" type="xs:string"/>
+            <xs:element name="clientReference" type="xs:string"/>
+            <xs:element name="type" type="xs:string"/>
+            <xs:element name="preciousMetals" type="xs:string"/>
+            <xs:element name="client" type="xs:string"/>
+            <xs:element name="authorisedMandator" type="xs:string"/>
+            <xs:element name="office" type="xs:string"/>
+            <xs:element name="analysisPositions" type="analysisPositionsType"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="analysisPositionsType">
+        <xs:sequence>
+            <xs:element name="analysisPosition" type="analysisPositionType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="analysisPositionType">
+        <xs:sequence>
+            <xs:element name="positionNumber" type="xs:string"/>
+            <xs:element name="analysisType" type="xs:string"/>
+            <xs:element name="preciousMetals" type="xs:string"/>
+            <xs:element name="analysisOptions" type="xs:string"/>
+            <xs:element name="clientReference" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="analysisBililngPos" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="costsSummaryType">
+        <xs:sequence>
+            <xs:element name="businessId" type="xs:string"/>
+            <xs:element name="client" type="xs:string"/>
+            <xs:element name="office" type="xs:string"/>
+            <xs:element name="authorisedMandator" type="xs:string"/>
+            <xs:element name="pricingPositions" type="pricingPositionsType"/>
+            <xs:element name="hallmarkingTotalCost" type="xs:string"/>
+            <xs:element name="analysisPositions" type="analysisPositionsType"/>
+            <xs:element name="analysisTotal" type="xs:string"/>
+            <xs:element name="additionalFees" type="additionalFeesType" minOccurs="0"/>
+            <xs:element name="otherTotalCost" type="xs:string"/>
+            <xs:element name="grandTotalCostNoVAT" type="xs:string"/>
+            <xs:element name="grandTotalSubjectToVAT" type="xs:string"/>
+            <xs:element name="grandTotalCostVAT" type="xs:string"/>
+            <xs:element name="grandTotal" type="xs:string"/>
+            <xs:element name="vATRate" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="registrationType">
+        <xs:sequence>
+            <xs:element name="businessId" type="xs:string"/>
+            <xs:element name="businessPartnerName" type="xs:string"/>
+            <xs:element name="businessPartnerAddressStreet" type="xs:string"/>
+            <xs:element name="businessPartnerAddressNumber" type="xs:string"/>
+            <xs:element name="businessPartnerAddressZipCode" type="xs:string"/>
+            <xs:element name="businessPartnerAddressCity" type="xs:string"/>
+            <xs:element name="registeredOn" type="xs:string"/>
+            <xs:element name="status" type="xs:string"/>
+            <!-- Image as base64 encoded content -->
+            <xs:element name="registrationImageBase64" type="xs:base64Binary" minOccurs="0"/>
+            <xs:element name="linkRegistration" type="xs:string"/>
+            <xs:element name="renewalOn" type="xs:string"/>
+            <xs:element name="changeOn" type="xs:string"/>
+            <xs:element name="solutionOn" type="xs:string"/>
+            <xs:element name="expiryOn" type="xs:string"/>
+            <xs:element name="certification" type="xs:string"/>
+            <xs:element name="approval" type="xs:string"/>
+            <xs:element name="additionalinfo" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="pricingPositionsType">
+        <xs:sequence>
+            <xs:element name="pricingPosition" type="pricingPositionType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="pricingPositionType">
+        <xs:sequence>
+            <xs:element name="position" type="xs:string"/>
+            <xs:element name="punchingType" type="xs:string"/>
+            <xs:element name="preciousMetals" type="xs:string"/>
+            <xs:element name="batchCount" type="xs:string"/>
+            <xs:element name="pieceCount" type="xs:string"/>
+            <xs:element name="hallmarkingType" type="xs:string"/>
+            <xs:element name="hallmarkingMethod" type="xs:string"/>
+            <xs:element name="customerRef" type="xs:string"/>
+            <xs:element name="hallmarkingUnitCost" type="xs:string" minOccurs="0"/>
+            <xs:element name="hallmarkingPositionCost" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="additionalFeesType">
+        <xs:sequence>
+            <xs:element name="additionalFee" type="additionalFeeType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="additionalFeeType">
+        <xs:sequence>
+            <xs:element name="designation" type="xs:string"/>
+            <xs:element name="quantity" type="xs:string"/>
+            <xs:element name="feeUnit" type="xs:string"/>
+            <xs:element name="feePosition" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="vspTaxDeclarationType">
+        <xs:all>
+            <xs:element name="referenceNumber" type="xs:string"/>
+            <xs:element name="assessmentReferenceNumber" type="xs:string"/>
+            <xs:element name="businessPartnerId" type="xs:string" minOccurs="0"/>
+            <xs:element name="businessPartnerReference" type="xs:string" minOccurs="0"/>
+            <xs:element name="taxDomain" type="xs:string"/>
+            <xs:element name="taxDeclarationType" type="xs:string"/>
+            <xs:element name="objectionDeadline" type="xs:string"/>
+            <xs:element name="content" type="vspTaxDeclarationContentType"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="vspTaxDeclarationContentType">
+        <xs:all>
+            <xs:element name="summary" type="vspTaxDeclarationSummaryType" minOccurs="0"/>
+            <xs:element name="detail" type="vspTaxDeclarationDetailType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="vspTaxDeclarationSummaryType">
+        <xs:sequence>
+            <xs:element name="periodFrom" type="xs:string" minOccurs="0"/>
+            <xs:element name="periodTo" type="xs:string" minOccurs="0"/>
+            <xs:element name="summaryTable" type="vspTableType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="vspTaxDeclarationDetailType">
+        <xs:choice>
+            <xs:element name="detailTable" type="vspTableType" minOccurs="0"/>
+        </xs:choice>
+    </xs:complexType>
+    <!-- VSP REFUND DECISIONS -->
+    <xs:complexType name="vspRefundDecisionType">
+        <xs:all>
+            <xs:element name="referenceNumber" type="xs:string"/>
+            <xs:element name="businessPartnerId" type="xs:string" minOccurs="0"/>
+            <xs:element name="businessPartnerReference" type="xs:string" minOccurs="0"/>
+            <xs:element name="refundType" type="xs:string"/>
+            <xs:element name="refundTypeName" type="xs:string"/>
+            <xs:element name="refundDate" type="xs:string"/>
+            <xs:element name="comment" type="xs:string"/>
+            <xs:element name="objectionDeadline" type="xs:string"/>
+            <xs:element name="inadmissibilityReason" type="xs:string"/>
+            <xs:element name="fuelTextblock" type="xs:string"/>
+            <xs:element name="reminders" type="remindersType"/>
+            <xs:element name="refundDetail" type="vspRefundDetailType"/>
+            <xs:element name="content" type="vspRefundContentType"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="vspRefundContentType">
+        <xs:all>
+            <!-- vspRefundDetailType bereits definiert darum vspRefundDetailTable und ..SummaryTable... -->
+            <xs:element name="summary" type="vspRefundSummaryTableType" minOccurs="0"/>
+            <xs:element name="detail" type="vspRefundDetailTableType" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="vspRefundSummaryTableType">
+        <xs:sequence>
+            <xs:element name="periodFrom" type="xs:string" minOccurs="0"/>
+            <xs:element name="periodTo" type="xs:string" minOccurs="0"/>
+            <xs:element name="refundTotalAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="summaryTable" type="vspTableType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="vspRefundDetailTableType">
+        <xs:choice>
+            <xs:element name="detailTable" type="vspTableType" minOccurs="0"/>
+        </xs:choice>
+    </xs:complexType>
+    <xs:complexType name="vspTableType">
+        <xs:sequence>
+            <xs:element name="colCount" type="xs:int"/>
+            <xs:element name="header" type="vspTableHeaderType"/>
+            <xs:sequence>
+                <xs:element name="row" type="vspTableRowType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="vspTableHeaderType">
+        <xs:sequence>
+            <xs:element name="headerCol1" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol2" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol3" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol4" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol5" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol6" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol7" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol8" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol9" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol10" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol11" type="xs:string" minOccurs="0"/>
+            <xs:element name="headerCol12" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="vspTableRowType">
+        <xs:sequence>
+            <xs:element name="rowCol1" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol2" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol3" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol4" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol5" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol6" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol7" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol8" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol9" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol10" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol11" type="xs:string" minOccurs="0"/>
+            <xs:element name="rowCol12" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="remindersType">
+        <xs:all>
+            <xs:element name="reminder1" type="xs:string" minOccurs="0"/>
+            <xs:element name="reminder2" type="xs:string" minOccurs="0"/>
+            <xs:element name="reminder3" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="vspRefundDetailType"/>
+    <!-- Rueckerstattung von CO2-Abgaben fuer befreite Unternehmen -->
+    <!-- Rueckerstattung von CO2-Abgaben fuer nicht-energetische Verwendung nach Einkauf -->
+    <!-- Rueckerstattung von CO2-Abgaben fuer nicht-energetische Verwendung nach Verbrauch -->
+    <!-- Rueckerstattung fuer CO2 Waerme-Kraft-Kopplungsanlagen -->
+    <!-- Rueckerstattung fuer Verschrottung von Importbier -->
+    <!-- Rueckerstattung fuer Steuerermaessigung fuer Importbier -->
+    <!-- SAP Invoice -->
+    <xs:complexType name="sapInvoiceType">
+        <xs:all>
+            <xs:element name="application" type="xs:string" minOccurs="0"/>
+            <xs:element name="layout" type="xs:string" minOccurs="0"/>
+            <xs:element name="customerNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="invoiceNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="invoiceNrFormatted" type="xs:string" minOccurs="0"/>
+            <xs:element name="invoiceDate" type="xs:string" minOccurs="0"/>
+            <xs:element name="invoiceHeader" type="xs:string" minOccurs="0"/>
+            <xs:element name="vatNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="netValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="grossValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="totalLabel" type="xs:string" minOccurs="0"/>
+            <xs:element name="reference" type="xs:string" minOccurs="0"/>
+            <xs:element name="client" type="clientType"/>
+            <xs:element name="items" type="itemsType"/>
+            <xs:element name="vatItems" type="vatItemsType"/>
+            <xs:element name="terms" type="termsType"/>
+            <xs:element name="roundingDifference" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="sapDocumentType">
+        <xs:all>
+            <xs:element name="application" type="xs:string" minOccurs="0"/>
+            <xs:element name="layout" type="xs:string" minOccurs="0"/>
+            <xs:element name="customerNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="vatNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="dunningDate" type="xs:string" minOccurs="0"/>
+            <xs:element name="client" type="clientType"/>
+            <xs:element name="text" type="textType"/>
+            <xs:element name="documentItems" type="documentItemsType"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="clientType">
+        <xs:all>
+            <xs:element name="addressline1" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline2" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline3" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline4" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline5" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline6" type="xs:string" minOccurs="0"/>
+            <xs:element name="addressline7" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="itemsType">
+        <xs:sequence>
+            <xs:element name="item" type="itemType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="itemType">
+        <xs:sequence>
+            <xs:element name="posNr" type="xs:string" minOccurs="0"/>
+            <xs:element name="conditionAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="unitOfMeasure" type="xs:string" minOccurs="0"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="quantity" type="xs:string" minOccurs="0"/>
+            <xs:element name="pricePer" type="xs:string" minOccurs="0"/>
+            <xs:element name="numberOfElements" type="xs:string" minOccurs="0"/>
+            <xs:element name="amountPerUnit" type="xs:string" minOccurs="0"/>
+            <xs:element name="numberOfElementsPerUnit" type="xs:string" minOccurs="0"/>
+            <xs:element name="vat" type="xs:string" minOccurs="0"/>
+            <xs:element name="amount" type="xs:string" minOccurs="0"/>
+            <xs:element name="date" type="xs:date" minOccurs="0"/>
+            <xs:element name="additionalInfo" type="xs:string" minOccurs="0"/>
+            <xs:element name="price" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="vatItemsType">
+        <xs:sequence>
+            <xs:element name="vatItem" type="vatItemType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="vatItemType">
+        <xs:sequence>
+            <xs:element name="percentage" type="xs:string" minOccurs="0"/>
+            <xs:element name="netValue" type="xs:string" minOccurs="0"/>
+            <xs:element name="vatValue" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="termsType">
+        <xs:all>
+            <xs:element name="term1" type="xs:string" minOccurs="0"/>
+            <xs:element name="term2" type="xs:string" minOccurs="0"/>
+            <xs:element name="term3" type="xs:string" minOccurs="0"/>
+            <xs:element name="term4" type="xs:string" minOccurs="0"/>
+            <xs:element name="term5" type="xs:string" minOccurs="0"/>
+            <xs:element name="term6" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="textType">
+        <xs:all>
+            <xs:element name="header" type="xs:string" minOccurs="0"/>
+            <xs:element name="text01" type="xs:string" minOccurs="0"/>
+            <xs:element name="text02" type="xs:string" minOccurs="0"/>
+            <xs:element name="text03" type="xs:string" minOccurs="0"/>
+            <xs:element name="text04" type="xs:string" minOccurs="0"/>
+            <xs:element name="text05" type="xs:string" minOccurs="0"/>
+            <xs:element name="text06" type="xs:string" minOccurs="0"/>
+        </xs:all>
+    </xs:complexType>
+    <xs:complexType name="documentItemsType">
+        <xs:sequence>
+            <xs:element name="documentItem" type="documentItemType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="documentItemType">
+        <xs:sequence>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="amount" type="xs:string" minOccurs="0"/>
+            <xs:element name="currency" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="qrInvoicesType">
+        <xs:sequence>
+            <xs:element name="qrInvoice" type="qrInvoiceType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="qrInvoiceType">
+        <xs:sequence>
+            <xs:element name="sprache" type="xs:string" minOccurs="0"/>
+            <xs:element name="qrType" type="xs:string" minOccurs="0"/>
+            <xs:element name="version" type="xs:string" minOccurs="0"/>
+            <xs:element name="codingType" type="xs:string" minOccurs="0"/>
+            <xs:element name="qrIban" type="xs:string" minOccurs="0"/>
+            <xs:element name="qrIbanFormatted" type="xs:string" minOccurs="0"/>
+            <xs:element name="zeAdrTp" type="xs:string" minOccurs="0"/>
+            <xs:element name="zeName1" type="xs:string" minOccurs="0"/>
+            <xs:element name="zeName2" type="xs:string" minOccurs="0"/>
+            <xs:element name="zeAdrLine1" type="xs:string" minOccurs="0"/>
+            <xs:element name="zeAdrLine2" type="xs:string" minOccurs="0"/>
+            <xs:element name="zePstCd" type="xs:string" minOccurs="0"/>
+            <xs:element name="zeTwnNm" type="xs:string" minOccurs="0"/>
+            <xs:element name="zeCtry" type="xs:string" minOccurs="0"/>
+            <xs:element name="ezeAdrTp" type="xs:string" minOccurs="0"/>
+            <xs:element name="ezeName" type="xs:string" minOccurs="0"/>
+            <xs:element name="ezeAdrLine1" type="xs:string" minOccurs="0"/>
+            <xs:element name="ezeAdrLine2" type="xs:string" minOccurs="0"/>
+            <xs:element name="ezePstCd" type="xs:string" minOccurs="0"/>
+            <xs:element name="ezeTwnNm" type="xs:string" minOccurs="0"/>
+            <xs:element name="ezeCtry" type="xs:string" minOccurs="0"/>
+            <xs:element name="qrBetrag" type="xs:string" minOccurs="0"/>
+            <xs:element name="qrBetragFormatted" type="xs:string" minOccurs="0"/>
+            <xs:element name="qrWaehrung" type="xs:string" minOccurs="0"/>
+            <xs:element name="zpAdrTp" type="xs:string" minOccurs="0"/>
+            <xs:element name="zpName" type="xs:string" minOccurs="0"/>
+            <xs:element name="zpAdrLine1" type="xs:string" minOccurs="0"/>
+            <xs:element name="zpAdrLine2" type="xs:string" minOccurs="0"/>
+            <xs:element name="zpPstCd" type="xs:string" minOccurs="0"/>
+            <xs:element name="zpTwnNm" type="xs:string" minOccurs="0"/>
+            <xs:element name="zpCtry" type="xs:string" minOccurs="0"/>
+            <xs:element name="qrReferenzTyp" type="xs:string" minOccurs="0"/>
+            <xs:element name="qrReferenz" type="xs:string" minOccurs="0"/>
+            <xs:element name="qrReferenzFormatted" type="xs:string" minOccurs="0"/>
+            <xs:element name="unstrMitteilung" type="xs:string" minOccurs="0"/>
+            <xs:element name="trailer" type="xs:string" minOccurs="0"/>
+            <xs:element name="rngInformationen" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <!-- ######### default lists and validation pattern ######### -->
+    <!-- allowed currencies -->
+    <xs:simpleType name="currencyList">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="EUR"/>
+            <xs:enumeration value="CHF"/>
+            <xs:enumeration value="USD"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <!-- allowed languages -->
+    <xs:simpleType name="languageList">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="en"/>
+            <xs:enumeration value="de"/>
+            <xs:enumeration value="it"/>
+            <xs:enumeration value="fr"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <!-- pattern for valid email addresses -->
+    <xs:simpleType name="emailPattern">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@]+@[^\.]+\..+"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <!-- pattern for SEPA IBAN numbers -->
+    <xs:simpleType name="ibanPattern">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-zA-Z]{2}[0-9]{2}[a-zA-Z0-9]{4}[0-9]{7}([a-zA-Z0-9]?){0,16}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <!-- date format pattern -->
+</xs:schema>

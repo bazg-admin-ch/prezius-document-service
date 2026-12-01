@@ -1,0 +1,69 @@
+jeap:
+  reaction:
+    observer:
+      enabled: false
+  messaging:
+    kafka:
+      username: user
+      password: user-secret
+      securityProtocol: PLAINTEXT
+      publishWithoutContractAllowed: true
+      consumeWithoutContractAllowed: true
+  security:
+    oauth2:
+      resourceserver:
+        authorization-server:
+          issuer: "http://localhost:8181"
+          jwk-set-uri: "${jeap.security.oauth2.resourceserver.authorization-server.issuer}/.well-known/jwks.json"
+        system-name: "prezius"
+
+adapter:
+  datahub:
+    base-url: "http://localhost:9999"
+    api-url: "${adapter.datahub.base-url}/api/v4/businesspartner"
+  docbox:
+    api-url: "http://localhost:8888"
+    source-environment: "TEST"
+  chartera-output:
+    ui-base-url: "http://chartera-output-test"
+  prezius:
+    base-url: "http://localhost:8888"
+    analysis:
+      client-id: ${adapter.prezius.client-id}
+      api-url: "${adapter.prezius.base-url}/prezius-analysis"
+    billing:
+      client-id: ${adapter.prezius.client-id}
+      api-url: "${adapter.prezius.base-url}/prezius-billing"
+    input:
+      client-id: ${adapter.prezius.client-id}
+      api-url: "${adapter.prezius.base-url}/prezius-input"
+    order:
+      client-id: ${adapter.prezius.client-id}
+      api-url: "${adapter.prezius.base-url}/prezius-order"
+    register:
+      client-id: ${adapter.prezius.client-id}
+      api-url: "${adapter.prezius.base-url}/prezius-register"
+    application:
+      client-id: ${adapter.prezius.client-id}
+      api-url: "${adapter.prezius.base-url}/prezius-application"
+
+
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: "jdbc:h2:mem:prezius-validation-service-db-local"
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    show-sql: false
+    generate-ddl: false
+    database-platform: org.hibernate.dialect.H2Dialect
+    properties:
+      hibernate:
+        default_schema: PUBLIC
+  flyway:
+    locations: classpath:db/migration/common
+
+# TLS enabled only for AWS
+jeap.web.tls.enabled: false

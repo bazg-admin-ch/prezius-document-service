@@ -1,0 +1,42 @@
+publiccodeYmlVersion: 0.4.0
+name: prezius-document-service
+url: https://github.com/bazg-admin-ch/prezius-document-service
+softwareVersion: "1.4.1"
+platforms:
+  - linux
+categories:
+  - document-management
+developmentStatus: stable
+softwareType: standalone/backend
+description:
+  en:
+    shortDescription: Event-driven generation and distribution of documents for Prezius precious-metal control processes.
+    longDescription: >-
+      Prezius Document Service generates and distributes documents used in precious-metal
+      control processes at the Swiss Federal Office for Customs and Border Security. It
+      reacts to application events to produce registration certificates, registration
+      summaries, cost summaries and test reports. Integrations with document rendering,
+      storage and notification services make the resulting files available to the relevant
+      business partners. This repository contains the backend service rather than a
+      standalone document editor.
+    features:
+      - Generate registration certificates and PDF summaries
+      - Create cost summaries and publish analysis test reports
+      - Store process documents and notify their business partners
+legal:
+  license: Apache-2.0
+  mainCopyrightOwner: Bundesamt für Zoll und Grenzsicherheit BAZG
+  repoOwner: Bundesamt für Zoll und Grenzsicherheit BAZG
+maintenance:
+  type: internal
+  contacts:
+    - name: ALVA
+      email: alva@bazg.admin.ch
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - de
+    - fr
+    - it
+    - en
+releaseDate: "2026-11-25"

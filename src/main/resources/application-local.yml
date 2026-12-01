@@ -1,0 +1,90 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5932/prezius-document-service-db-local
+    username: prezius
+    password: secret
+  flyway:
+    locations: classpath:db/migration/common
+  security:
+    oauth2:
+      client:
+        registration:
+          prezius-document-service:
+            client-id: "prezius-client"
+            client-secret: "secret"
+            authorization-grant-type: "client_credentials"
+            provider: "default-provider"
+          docbox-client:
+            client-id: "bazg-prezius"
+            client-secret: "secret"
+            authorization-grant-type: "client_credentials"
+            provider: "docbox-provider"
+        provider:
+          default-provider:
+            issuer-uri: "${jeap.security.oauth2.resourceserver.authorization-server.issuer}"
+          docbox-provider:
+            issuer-uri: "${adapter.docbox.base-url}/docbox-oauth-mock-scs"
+server:
+  port: 8085
+
+jeap:
+  reaction:
+    observer:
+      enabled: false
+  messaging:
+    kafka:
+      systemName: PREZIUS
+      serviceName: ${spring.application.name}
+      errorTopicName: prezius-messageprocessing-failed
+      bootstrapServers: "http://localhost:9092"
+      schemaRegistryUrl: "http://localhost:7781"
+      username: user
+      password: user-secret
+      securityProtocol: SASL_PLAINTEXT
+      set-compatibility-mode-none: true
+  security:
+    oauth2:
+      resourceserver:
+        authorization-server:
+          issuer: "http://localhost:8181"
+          jwk-set-uri: "${jeap.security.oauth2.resourceserver.authorization-server.issuer}/.well-known/jwks.json"
+        system-name: "prezius"
+  swagger:
+    status: open
+  monitor:
+    actuator:
+      user: actuator
+      password: "{noop}secret"
+    prometheus:
+      user: prometheus
+      password: "{noop}secret"
+
+adapter:
+  datahub:
+    base-url: "http://localhost:9999"
+    api-url: "${adapter.datahub.base-url}/datahub-businesspartner/api/v4/businesspartner"
+  docbox:
+    base-url: "https://chartera-output-dev.example.com"
+    api-url: "https://chartera-output-dev.example.com"
+    source-environment: "LOCAL"
+  chartera-output:
+    ui-base-url: ${adapter.docbox.base-url}
+  prezius:
+    analysis:
+      api-url: "http://localhost:8069/prezius-analysis"
+      client-id: ${adapter.prezius.client-id}
+    order:
+      api-url: "http://localhost:8081/prezius-order"
+      client-id: ${adapter.prezius.client-id}
+    billing:
+      api-url: "http://localhost:8084/prezius-billing"
+      client-id: ${adapter.prezius.client-id}
+    input:
+      api-url: "http://localhost:8086/prezius-input"
+      client-id: ${adapter.prezius.client-id}
+    register:
+      api-url: "http://localhost:8690/prezius-register"
+      client-id: ${adapter.prezius.client-id}
+    application:
+      api-url: "http://localhost:8097/prezius-application"
+      client-id: ${adapter.prezius.client-id}

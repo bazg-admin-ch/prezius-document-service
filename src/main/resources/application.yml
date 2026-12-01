@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: prezius-document-service
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: ${spring.jpa.properties.hibernate.default_schema}
+      maximum-pool-size: 10
+      pool-name: hikari-cp-${spring.application.name}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        order_by.default_null_ordering: last
+        default_schema: data
+    show-sql: false
+    open-in-view: false
+  flyway:
+    enabled: true
+    schema: ${spring.jpa.properties.hibernate.default_schema}
+  messages:
+    basename: lang/messages
+
+server:
+  servlet:
+    context-path: /prezius-document
+
+prezius:
+  application-id: 81
+  business-partner-role: "ZKH16"
+
+adapter:
+  prezius:
+    client-id: "prezius-document-service"
+  datahub:
+    client-id: "datahub-client"
+    business-partner-role-emk-code: "ZKH16"
+  docbox:
+    client-id: "docbox-client"
+  notification:
+    application-id: ${prezius.application-id}
+    business-partner-role: ${prezius.business-partner-role}
+  chartera-output:
+    ui-base-url: ${adapter.docbox.api-url}
+
+# TLS enabled only for AWS
+jeap.web.tls.enabled: false
