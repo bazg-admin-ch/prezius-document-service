@@ -20,6 +20,18 @@ class EkDocumentIdGeneratorTest {
     private final RegistrationGenerator registrationGenerator = new RegistrationGenerator();
 
     @Test
+    void generateForChange_whenTwoExampleRequestsHaveSameChangeDate_thenTheirSuffixesDiffer() {
+        final Registration registration = registrationGenerator.generate(r -> r.id(UUID.fromString("00000000-0000-0000-0000-000000000003")));
+        final LocalDate date = LocalDate.of(2025, 9, 4);
+
+        final String first = EkDocumentIdGenerator.generateForChange(registration, Locale.FRENCH, "certificate-request-1", date);
+        final String second = EkDocumentIdGenerator.generateForChange(registration, Locale.FRENCH, "certificate-request-2", date);
+
+        assertThat(first).matches("250904-PMRM-DF-021194-\\d{3}");
+        assertThat(second).matches("250904-PMRM-DF-021194-\\d{3}").isNotEqualTo(first);
+    }
+
+    @Test
     void generate_whenLocaleIsGerman_thenUseLanguageCodeDG() {
         final Registration registration = registrationGenerator.generate();
 

@@ -14,13 +14,14 @@ import org.springframework.transaction.annotation.Transactional;
 class PreziusRegistrationUpdatedEventAdapter {
 
     private final CreateRegistrationCertificateUseCase createRegistrationCertificateUseCase;
+    private final RegistrationCertificateRequestMapper registrationCertificateRequestMapper;
 
     @Transactional
     @IdempotentMessageHandler
     public void process(final PreziusRegistrationUpdatedEvent event) {
         final String registrationReferenceId = event.getReferences().getRegistrationReference().getRegistrationId();
-        final String updatedByApplicationId = event.getReferences().getRegistrationReference().getUpdatedByApplicationId();
         log.info("Processing PreziusRegistrationUpdatedEvent for registrationReferenceId {}.", registrationReferenceId);
-        createRegistrationCertificateUseCase.process(registrationReferenceId, updatedByApplicationId);
+        final var request = registrationCertificateRequestMapper.toRequest(event);
+        createRegistrationCertificateUseCase.process(request);
     }
 }

@@ -164,7 +164,9 @@ class RenderDocboxDocumentRestAdapter implements RenderAndUploadDocumentPort {
                 input.registrationImageAsBase64Bytes(),
                 input.locale(),
                 input.sourceId(),
-                docboxRestProperties.sourceEnvironment()
+                docboxRestProperties.sourceEnvironment(),
+                input.changeType(),
+                input.changeDate()
         );
         final var docDto = DocDto.builder()
                                  .authorizationKeys(Set.of(input.businessPartner().id()))

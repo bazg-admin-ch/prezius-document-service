@@ -19,6 +19,21 @@ class BusinessPartnerRestDtoMapperTest {
     private final BusinessPartnerRestDtoMapper mapperUnderTest;
 
     @Test
+    void toValueObject_whenCompanyRecipientDetailsAreAbsent_thenPreserveNullLanguageAndAddress() {
+        final var response = BusinessPartnerResponseDto.builder()
+                .id("1000037840")
+                .businessPartnerType("2")
+                .company(new BusinessPartnerResponseDto.Company("DemoCompany", null, null))
+                .build();
+
+        final var businessPartner = mapperUnderTest.toValueObject(response);
+
+        assertThat(businessPartner.company().name()).isEqualTo("DemoCompany");
+        assertThat(businessPartner.correspondenceLanguage()).isNull();
+        assertThat(businessPartner.address()).isNull();
+    }
+
+    @Test
     void toValueObject_whenPassResponseDto_thenMapCorrectToValueObject() {
         final BusinessPartnerResponseDto businessPartnerResponseDto = createBusinessPartnerResponseDto();
         final BusinessPartner result = mapperUnderTest.toValueObject(businessPartnerResponseDto);

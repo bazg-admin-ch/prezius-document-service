@@ -7,8 +7,10 @@ import ch.admin.bazg.prezius.document.domain.valueobject.BusinessPartner;
 import ch.admin.bazg.prezius.document.domain.valueobject.HallmarkingBilling;
 import ch.admin.bazg.prezius.document.domain.valueobject.HallmarkingOrder;
 import ch.admin.bazg.prezius.document.domain.valueobject.Registration;
+import ch.admin.bazg.prezius.document.domain.valueobject.RegistrationChangeType;
 import lombok.Builder;
 
+import java.time.LocalDate;
 import java.util.Locale;
 
 @SuppressWarnings("java:S6218") /* warning says that equals method might not work with byte[], but we do not need it for Port Inputs */
@@ -57,7 +59,9 @@ public interface RenderAndUploadDocumentPort {
             byte[] registrationImageAsBase64Bytes,
             Locale locale,
             String sourceId,
-            ApplicationType applicationType
+            ApplicationType applicationType,
+            RegistrationChangeType changeType,
+            LocalDate changeDate
     ) {}
 
     record HallmarkingIdentificationDocumentInput(

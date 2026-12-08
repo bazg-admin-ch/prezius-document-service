@@ -25,6 +25,7 @@ import org.springframework.test.context.ActiveProfiles;
 import static ch.admin.bazg.prezius.document.testenvironment.mocks.MockProfiles.MOCK_NOTIFICATION;
 import static ch.admin.bazg.prezius.document.testenvironment.mocks.MockProfiles.TEST_PROFIL;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SuppressWarnings({"ConstantConditions", "SpringJavaInjectionPointsAutowiringInspection"})
 @ActiveProfiles({TEST_PROFIL, MOCK_NOTIFICATION})
@@ -115,8 +116,16 @@ class BusinessPartnerPactConsumerTest {
                                 .object()
                                 .stringValue("businessPartnerType", "2")
                                 .stringValue("id", bpCompanyId)
+                                .stringValue("correspondenceLanguage", "DE")
                                 .object("company")
                                 .stringValue("name", "DemoCompany")
+                                .closeObject()
+                                .object("address")
+                                .stringValue("street", "Poststrasse")
+                                .stringValue("number", "6")
+                                .stringValue("zipCode", "6302")
+                                .stringValue("city", "Zug")
+                                .stringValue("country", "CH")
                                 .closeObject()
                                 .closeObject()
                                 .asArray()
@@ -132,8 +141,15 @@ class BusinessPartnerPactConsumerTest {
 
     @Test
     @PactTestFor(pactMethod = "getBpByIdForCompanyType")
-    void testBusinessPartnerForCompanyType() {
+    void getById_whenCompanyHasCorrespondenceLanguageAndAddress_thenReturnCertificateRecipientData() {
         this.mockRestClientBuilderFactory.getAuthTokenProvider().setAuthToken(this.datahubToken);
-        assertTrue(this.getBusinessPartnerPort.getById(this.bpCompanyId).isPresent());
+        final var businessPartner = getBusinessPartnerPort.getById(bpCompanyId).orElseThrow();
+        assertThat(businessPartner.company().name()).isEqualTo("DemoCompany");
+        assertThat(businessPartner.correspondenceLanguage()).isEqualTo("DE");
+        assertThat(businessPartner.address().street()).isEqualTo("Poststrasse");
+        assertThat(businessPartner.address().number()).isEqualTo("6");
+        assertThat(businessPartner.address().zipCode()).isEqualTo("6302");
+        assertThat(businessPartner.address().city()).isEqualTo("Zug");
+        assertThat(businessPartner.address().country()).isEqualTo("CH");
     }
 }

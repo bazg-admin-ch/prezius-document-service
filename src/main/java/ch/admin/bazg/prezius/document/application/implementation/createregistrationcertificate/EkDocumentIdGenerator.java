@@ -18,7 +18,18 @@ final class EkDocumentIdGenerator {
     }
 
     static String generate(final Registration registration, final Locale locale, final UUID applicationId) {
-        final String dateStr = LocalDate.now().format(EK_DATE_FORMATTER);
+        final int deterministicSuffix = Math.abs(Objects.hash(registration.id(), applicationId, locale.getLanguage())) % 900 + 100;
+        return format(registration, locale, LocalDate.now(), deterministicSuffix);
+    }
+
+    static String generateForChange(final Registration registration, final Locale locale, final String certificateRequestId, final LocalDate changeDate) {
+        Objects.requireNonNull(certificateRequestId, "certificateRequestId must not be null for a change certificate");
+        final int deterministicSuffix = (int) (Math.abs((long) Objects.hash(registration.id(), certificateRequestId, locale.getLanguage())) % 900) + 100;
+        return format(registration, locale, changeDate, deterministicSuffix);
+    }
+
+    private static String format(final Registration registration, final Locale locale, final LocalDate date, final int deterministicSuffix) {
+        final String dateStr = date.format(EK_DATE_FORMATTER);
         final String detailTypeCode = Optional.ofNullable(registration.detailType())
                                               .map(RegistrationDetailType::getCode)
                                               .orElseThrow(() -> new IllegalStateException(
@@ -34,7 +45,6 @@ final class EkDocumentIdGenerator {
         final String registrationNumber = registration.businessId().contains("-")
                 ? registration.businessId().substring(registration.businessId().lastIndexOf('-') + 1)
                 : registration.businessId();
-        final int deterministicSuffix = Math.abs(Objects.hash(registration.id(), applicationId, locale.getLanguage())) % 900 + 100;
         return "%s-PM%s-%s-%s-%d".formatted(dateStr, detailTypeCode, languageCode, registrationNumber, deterministicSuffix);
     }
 }

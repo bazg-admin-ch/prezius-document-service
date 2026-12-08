@@ -64,7 +64,7 @@ class DocboxRenderAndUploadRegistrationConsumerPactTest extends PactConsumerBase
 
     @Pact(provider = PROVIDER, consumer = CONSUMER)
     @Testable
-    V4Pact createHallmarkingCostSummaryDocument(final PactBuilder builder) {
+    V4Pact createRegistrationDocument(final PactBuilder builder) {
         final String path = DOCUMENT_API_PATH.formatted(DOCUMENT_TYPE.name(), DOCUMENT_ID.toString());
         return builder
                 .given("the document type ${documentType} of tenant ${tenant} is registered", "documentType", DOCUMENT_TYPE.name(), "tenant", TENANT)

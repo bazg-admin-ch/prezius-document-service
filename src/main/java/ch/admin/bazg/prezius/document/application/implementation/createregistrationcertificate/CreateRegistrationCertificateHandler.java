@@ -1,6 +1,9 @@
 package ch.admin.bazg.prezius.document.application.implementation.createregistrationcertificate;
 
 import ch.admin.bazg.prezius.document.domain.valueobject.ApplicationType;
+import ch.admin.bazg.prezius.document.domain.valueobject.BusinessPartner;
+import ch.admin.bazg.prezius.document.domain.valueobject.RegistrationCertificateRequest;
+import ch.admin.bazg.prezius.document.domain.valueobject.RegistrationChangeType;
 import ch.admin.bazg.prezius.document.application.ports.in.usecase.CreateRegistrationCertificateUseCase;
 import ch.admin.bazg.prezius.document.application.services.RegistrationDocumentDataProvider;
 import ch.admin.bazg.prezius.document.application.ports.out.GetApplicationPort;
@@ -12,6 +15,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.time.LocalDate;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -28,8 +32,8 @@ class CreateRegistrationCertificateHandler implements CreateRegistrationCertific
     private final RenderAndUploadDocumentPort renderAndUploadDocumentPort;
 
     @Override
-    public void process(final String registrationId, final String applicationId) {
-        final var registrationDocumentData = registrationDocumentDataProvider.getById(registrationId);
+    public void process(final RegistrationCertificateRequest request) {
+        final var registrationDocumentData = registrationDocumentDataProvider.getById(request.registrationId());
         if (!FeatureFlags.DFEA_3318_BEGLEITDOKUMENTE.isActive()) {
             SUPPORTED_LANGUAGES.forEach(locale -> {
                 final var input = RenderAndUploadDocumentPort.RegistrationDocumentInput.builder()
@@ -45,8 +49,11 @@ class CreateRegistrationCertificateHandler implements CreateRegistrationCertific
             });
         }
 
-        if (FeatureFlags.PREZIUS_3_0.isActive() && StringUtils.hasText(applicationId)) {
-            final UUID applicationUuid = UUID.fromString(applicationId);
+        if (!FeatureFlags.PREZIUS_3_0.isActive()) {
+            return;
+        }
+        if (StringUtils.hasText(request.applicationId())) {
+            final UUID applicationUuid = UUID.fromString(request.applicationId());
             registrationDocumentData.businessPartner().ifPresent(bp -> {
                 final ApplicationType applicationType = getApplicationPort.getApplicationType(applicationUuid);
                 final Locale bpLocale = resolveLocale(bp.correspondenceLanguage());
@@ -61,7 +68,28 @@ class CreateRegistrationCertificateHandler implements CreateRegistrationCertific
                                                                                                                      .build());
                 log.info("Certificate document is created for registration {}.", registrationDocumentData.registration().id());
             });
+        } else if (request.changeType() == RegistrationChangeType.BUSINESS_PARTNER_CHANGE) {
+            registrationDocumentData.businessPartner().ifPresent(bp -> createBusinessPartnerChangeCertificate(request, registrationDocumentData, bp));
         }
+    }
+
+    private void createBusinessPartnerChangeCertificate(final RegistrationCertificateRequest request,
+                                                       final RegistrationDocumentDataProvider.RegistrationDocumentData data,
+                                                       final BusinessPartner businessPartner) {
+        final Locale locale = resolveLocale(businessPartner.correspondenceLanguage());
+        final LocalDate changeDate = request.changeDate();
+        final String sourceId = EkDocumentIdGenerator.generateForChange(data.registration(), locale, request.certificateRequestId(), changeDate);
+        final var input = RenderAndUploadDocumentPort.CertificateDocumentInput.builder()
+                .registration(data.registration())
+                .businessPartner(businessPartner)
+                .registrationImageAsBase64Bytes(data.registrationImageAsBase64Bytes())
+                .locale(locale)
+                .sourceId(sourceId)
+                .changeType(RegistrationChangeType.BUSINESS_PARTNER_CHANGE)
+                .changeDate(changeDate)
+                .build();
+        renderAndUploadDocumentPort.forCertificateDocument(input);
+        log.info("Business partner change certificate is created for registration {} and certificate request {}.", data.registration().id(), request.certificateRequestId());
     }
 
     static Locale resolveLocale(final String correspondenceLanguage) {

@@ -12,7 +12,7 @@
 
     <groupId>ch.admin.bazg.prezius</groupId>
     <artifactId>prezius-document-service</artifactId>
-    <version>1.4.1-SNAPSHOT</version>
+    <version>1.4.2-SNAPSHOT</version>
     <name>${project.artifactId}</name>
 
     <url>https://github.com/bazg-admin-ch/prezius-document-service</url>
@@ -34,7 +34,7 @@
     <properties>
         <mojo.jaxb2.plugin.version>3.3.0</mojo.jaxb2.plugin.version>
         <prezius-common.version>4.11.1</prezius-common.version>
-        <prezius-registration-updated-event.version>1.2.1</prezius-registration-updated-event.version>
+        <prezius-registration-updated-event.version>1.3.0</prezius-registration-updated-event.version>
         <prezius-registration-created-event.version>1.3.0</prezius-registration-created-event.version>
         <prezius-registration-document-outdated-event.version>1.0.1</prezius-registration-document-outdated-event.version>
         <prezius-position-analysis-done-event.version>1.0.1</prezius-position-analysis-done-event.version>

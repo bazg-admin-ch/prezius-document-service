@@ -5,6 +5,7 @@ import ch.admin.bazg.prezius.document.adapter.out.rest.docbox.DocucomSourceEnvir
 import ch.admin.bazg.prezius.document.adapter.out.rest.docbox.PreziusDocumentTypeEnum;
 import ch.admin.bazg.prezius.document.domain.valueobject.BusinessPartner;
 import ch.admin.bazg.prezius.document.domain.valueobject.Registration;
+import ch.admin.bazg.prezius.document.domain.valueobject.RegistrationChangeType;
 import ch.admin.bazg.prezius.document.exceptions.DocumentException;
 import ch.admin.bazg.prezius.document.external.docucom.DocucomType;
 import ch.admin.bazg.prezius.document.external.docucom.PreziusType;
@@ -22,6 +23,8 @@ public class CertificateDocumentCreationFactory extends AbstractDocumentCreation
     private final Registration registration;
     private final BusinessPartner businessPartner;
     private final ApplicationType applicationType;
+    private final RegistrationChangeType changeType;
+    private final LocalDate changeDate;
     private final byte[] registrationImageAsBase64Bytes;
     private final Locale locale;
     private final String sourceId;
@@ -37,12 +40,28 @@ public class CertificateDocumentCreationFactory extends AbstractDocumentCreation
             final String sourceId,
             final DocucomSourceEnvironmentEnum sourceEnvironment
     ) {
+        this(registration, businessPartner, applicationType, registrationImageAsBase64Bytes, locale, sourceId, sourceEnvironment, null, null);
+    }
+
+    public CertificateDocumentCreationFactory(
+            final Registration registration,
+            final BusinessPartner businessPartner,
+            final ApplicationType applicationType,
+            final byte[] registrationImageAsBase64Bytes,
+            final Locale locale,
+            final String sourceId,
+            final DocucomSourceEnvironmentEnum sourceEnvironment,
+            final RegistrationChangeType changeType,
+            final LocalDate changeDate
+    ) {
         if (!SUPPORTED_LANGUAGES.contains(locale)) {
             throw new IllegalArgumentException("Unsupported locale: %s".formatted(locale));
         }
         this.registration = registration;
         this.businessPartner = businessPartner;
         this.applicationType = applicationType;
+        this.changeType = changeType;
+        this.changeDate = changeDate;
         this.registrationImageAsBase64Bytes = registrationImageAsBase64Bytes;
         this.locale = locale;
         this.sourceId = sourceId;
@@ -76,7 +95,12 @@ public class CertificateDocumentCreationFactory extends AbstractDocumentCreation
     protected TopicsType buildTopicsType() {
         final TopicsType topicsType = new TopicsType();
         final PreziusType preziusType = new PreziusType();
-        preziusType.setRegistration(buildRegistrationType(registration, businessPartner, applicationType, locale, registrationImageAsBase64Bytes, messageSource));
+        final var registrationType = buildRegistrationType(registration, businessPartner, applicationType, locale, registrationImageAsBase64Bytes, messageSource);
+        if (applicationType == null && changeType == RegistrationChangeType.BUSINESS_PARTNER_CHANGE) {
+            registrationType.setCertification(messageSource.getMessage("registration.certification.BUSINESS_PARTNER_CHANGE", null, locale));
+            registrationType.setChangeOn(changeDate.toString());
+        }
+        preziusType.setRegistration(registrationType);
         topicsType.setPrezius(preziusType);
         return topicsType;
     }
